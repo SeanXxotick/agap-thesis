@@ -1,0 +1,47 @@
+# Node / Next.js
+node_modules/
+agap-web/.next/
+agap-web/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Large raw GIS & weather archives (store in shared Google Drive; commit only scripts & compact exported JSONs)
+data_raw/
+agap-pipeline/data_raw/
+*.pbf
+*.tif
+*.tiff
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.gpkg
+*.zip
+*.parquet
+*.gz
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Environment & OS files
+.env
+.env.local
+.env*.local
+.DS_Store
+Thumbs.db
+*.tmp
+~$*.docx

@@ -1,0 +1,7 @@
+---
+description: Agap thesis live workspace context and sync rules
+globs:
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` at the repository root before starting any task. Always check `PROJECT_NOTES.md` and `docs/chapter1_sop.md` for the current thesis state, and update `PROJECT_NOTES.md` whenever scope, math, data, or code changes.

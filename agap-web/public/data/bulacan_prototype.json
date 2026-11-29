@@ -1,0 +1,4193 @@
+{
+  "meta": {
+    "version": "0.1-prototype",
+    "isPrototype": true,
+    "province": "Bulacan",
+    "totalPopulation": 3701000,
+    "generatedAt": "2026-11-29",
+    "note": "PROTOTYPE DATA: Real Bulacan LGU coordinates and approximate PSA 2020 population scale; synthetic/approximate flood polygons, road graph, and ML weights for Phase 1 UI and solver validation only. Replace via Python NOAH+OSM+PSA pipeline in Phase 2."
+  },
+  "hubs": [
+    {
+      "id": "hub_malolos",
+      "name": "PDRRMO Capitol HQ (Malolos)",
+      "lgu": "Malolos",
+      "zone": "coastal_lowland",
+      "lat": 14.8527,
+      "lng": 120.816,
+      "isCurrentBase": true,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_malolos"
+    },
+    {
+      "id": "hub_calumpit",
+      "name": "Calumpit Elevated Staging (NLEX/MacArthur)",
+      "lgu": "Calumpit",
+      "zone": "coastal_lowland",
+      "lat": 14.918,
+      "lng": 120.774,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": false,
+        "yr100": false
+      },
+      "nodeId": "n_hub_calumpit"
+    },
+    {
+      "id": "hub_hagonoy",
+      "name": "Hagonoy Poblacion Staging",
+      "lgu": "Hagonoy",
+      "zone": "coastal_lowland",
+      "lat": 14.8365,
+      "lng": 120.736,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": false,
+        "yr25": false,
+        "yr100": false
+      },
+      "nodeId": "n_hub_hagonoy"
+    },
+    {
+      "id": "hub_paombong",
+      "name": "Paombong Municipal Hall",
+      "lgu": "Paombong",
+      "zone": "coastal_lowland",
+      "lat": 14.8325,
+      "lng": 120.7905,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": false,
+        "yr100": false
+      },
+      "nodeId": "n_hub_paombong"
+    },
+    {
+      "id": "hub_bulakan",
+      "name": "Bulakan Municipal Staging",
+      "lgu": "Bulakan",
+      "zone": "coastal_lowland",
+      "lat": 14.7935,
+      "lng": 120.8795,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": false,
+        "yr100": false
+      },
+      "nodeId": "n_hub_bulakan"
+    },
+    {
+      "id": "hub_guiguinto",
+      "name": "Guiguinto NLEX Tabang Hub",
+      "lgu": "Guiguinto",
+      "zone": "central_plains",
+      "lat": 14.8445,
+      "lng": 120.8735,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_guiguinto"
+    },
+    {
+      "id": "hub_balagtas",
+      "name": "Balagtas NLEX Exit Staging",
+      "lgu": "Balagtas",
+      "zone": "urban_south",
+      "lat": 14.822,
+      "lng": 120.9105,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_balagtas"
+    },
+    {
+      "id": "hub_bocaue",
+      "name": "Bocaue NLEX / Philippine Arena Hub",
+      "lgu": "Bocaue",
+      "zone": "urban_south",
+      "lat": 14.7975,
+      "lng": 120.941,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_bocaue"
+    },
+    {
+      "id": "hub_marilao",
+      "name": "Marilao NLEX / Loma de Gato Hub",
+      "lgu": "Marilao",
+      "zone": "urban_south",
+      "lat": 14.765,
+      "lng": 120.968,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_marilao"
+    },
+    {
+      "id": "hub_meycauayan",
+      "name": "Meycauayan NLEX East Hub",
+      "lgu": "Meycauayan",
+      "zone": "urban_south",
+      "lat": 14.742,
+      "lng": 120.972,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_meycauayan"
+    },
+    {
+      "id": "hub_obando",
+      "name": "Obando Town Center Staging",
+      "lgu": "Obando",
+      "zone": "coastal_lowland",
+      "lat": 14.7075,
+      "lng": 120.9375,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": false,
+        "yr25": false,
+        "yr100": false
+      },
+      "nodeId": "n_hub_obando"
+    },
+    {
+      "id": "hub_stamaria",
+      "name": "Santa Maria Municipal Hub",
+      "lgu": "Santa Maria",
+      "zone": "urban_south",
+      "lat": 14.8195,
+      "lng": 120.957,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_stamaria"
+    },
+    {
+      "id": "hub_sjdm",
+      "name": "San Jose del Monte City Hall Hub",
+      "lgu": "San Jose del Monte",
+      "zone": "upland_east",
+      "lat": 14.814,
+      "lng": 121.0455,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_sjdm"
+    },
+    {
+      "id": "hub_plaridel",
+      "name": "Plaridel Bypass Junction Hub",
+      "lgu": "Plaridel",
+      "zone": "central_plains",
+      "lat": 14.8895,
+      "lng": 120.8615,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_plaridel"
+    },
+    {
+      "id": "hub_pulilan",
+      "name": "Pulilan NLEX Exit Hub",
+      "lgu": "Pulilan",
+      "zone": "central_plains",
+      "lat": 14.9045,
+      "lng": 120.8485,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_pulilan"
+    },
+    {
+      "id": "hub_baliwag",
+      "name": "Baliwag City Hall / DRRMO Hub",
+      "lgu": "Baliwag",
+      "zone": "central_plains",
+      "lat": 14.955,
+      "lng": 120.8975,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_baliwag"
+    },
+    {
+      "id": "hub_bustos",
+      "name": "Bustos Municipal Hub",
+      "lgu": "Bustos",
+      "zone": "central_plains",
+      "lat": 14.9555,
+      "lng": 120.9165,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_bustos"
+    },
+    {
+      "id": "hub_pandi",
+      "name": "Pandi Municipal Hall Hub",
+      "lgu": "Pandi",
+      "zone": "central_plains",
+      "lat": 14.8655,
+      "lng": 120.957,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_pandi"
+    },
+    {
+      "id": "hub_angat",
+      "name": "Angat Municipal Hub",
+      "lgu": "Angat",
+      "zone": "upland_east",
+      "lat": 14.9285,
+      "lng": 121.0305,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_angat"
+    },
+    {
+      "id": "hub_norzagaray",
+      "name": "Norzagaray Municipal Hub",
+      "lgu": "Norzagaray",
+      "zone": "upland_east",
+      "lat": 14.9085,
+      "lng": 121.0465,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_norzagaray"
+    },
+    {
+      "id": "hub_sanrafael",
+      "name": "San Rafael Maharlika Hub",
+      "lgu": "San Rafael",
+      "zone": "central_plains",
+      "lat": 14.9625,
+      "lng": 120.961,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_sanrafael"
+    },
+    {
+      "id": "hub_sanildefonso",
+      "name": "San Ildefonso Municipal Hub",
+      "lgu": "San Ildefonso",
+      "zone": "central_plains",
+      "lat": 15.0785,
+      "lng": 120.9415,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_sanildefonso"
+    },
+    {
+      "id": "hub_sanmiguel",
+      "name": "San Miguel Municipal Hub",
+      "lgu": "San Miguel",
+      "zone": "central_plains",
+      "lat": 15.1455,
+      "lng": 120.978,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_sanmiguel"
+    },
+    {
+      "id": "hub_drt",
+      "name": "Doña Remedios Trinidad Hub",
+      "lgu": "Doña Remedios Trinidad",
+      "zone": "upland_east",
+      "lat": 15.0045,
+      "lng": 121.0875,
+      "isCurrentBase": false,
+      "dryInScenarios": {
+        "normal": true,
+        "yr5": true,
+        "yr25": true,
+        "yr100": true
+      },
+      "nodeId": "n_hub_drt"
+    }
+  ],
+  "barangays": [
+    {
+      "id": "b_mal_1",
+      "name": "Guinhawa / Mojon (Malolos)",
+      "lgu": "Malolos",
+      "zone": "coastal_lowland",
+      "lat": 14.855,
+      "lng": 120.822,
+      "population": 105000,
+      "nodeId": "n_b_mal_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_mal_2",
+      "name": "Sumapang Matanda / Dakila",
+      "lgu": "Malolos",
+      "zone": "coastal_lowland",
+      "lat": 14.864,
+      "lng": 120.834,
+      "population": 96000,
+      "nodeId": "n_b_mal_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_mal_3",
+      "name": "Pamarawan / Caliligawan (Coastal)",
+      "lgu": "Malolos",
+      "zone": "coastal_lowland",
+      "lat": 14.787,
+      "lng": 120.812,
+      "population": 60000,
+      "nodeId": "n_b_mal_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_cal_1",
+      "name": "Iba O'Este / Longos",
+      "lgu": "Calumpit",
+      "zone": "coastal_lowland",
+      "lat": 14.901,
+      "lng": 120.785,
+      "population": 46000,
+      "nodeId": "n_b_cal_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_cal_2",
+      "name": "Frances / Meysulao (Riverbank)",
+      "lgu": "Calumpit",
+      "zone": "coastal_lowland",
+      "lat": 14.929,
+      "lng": 120.742,
+      "population": 38000,
+      "nodeId": "n_b_cal_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_cal_3",
+      "name": "San Marcos / Balungao",
+      "lgu": "Calumpit",
+      "zone": "coastal_lowland",
+      "lat": 14.909,
+      "lng": 120.805,
+      "population": 34000,
+      "nodeId": "n_b_cal_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_hag_1",
+      "name": "San Sebastian / Sto. Niño",
+      "lgu": "Hagonoy",
+      "zone": "coastal_lowland",
+      "lat": 14.839,
+      "lng": 120.733,
+      "population": 52000,
+      "nodeId": "n_b_hag_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_hag_2",
+      "name": "San Juan / Sta. Elena",
+      "lgu": "Hagonoy",
+      "zone": "coastal_lowland",
+      "lat": 14.857,
+      "lng": 120.749,
+      "population": 44000,
+      "nodeId": "n_b_hag_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_hag_3",
+      "name": "Pugad / Tibaguin (Coastal Island)",
+      "lgu": "Hagonoy",
+      "zone": "coastal_lowland",
+      "lat": 14.791,
+      "lng": 120.715,
+      "population": 37000,
+      "nodeId": "n_b_hag_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 3,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_pao_1",
+      "name": "Poblacion / San Isidro I",
+      "lgu": "Paombong",
+      "zone": "coastal_lowland",
+      "lat": 14.834,
+      "lng": 120.789,
+      "population": 24000,
+      "nodeId": "n_b_pao_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_pao_2",
+      "name": "Kapitangan / Sto. Rosario",
+      "lgu": "Paombong",
+      "zone": "coastal_lowland",
+      "lat": 14.853,
+      "lng": 120.786,
+      "population": 19000,
+      "nodeId": "n_b_pao_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_pao_3",
+      "name": "Masukol / Santa Cruz (Coastal)",
+      "lgu": "Paombong",
+      "zone": "coastal_lowland",
+      "lat": 14.795,
+      "lng": 120.774,
+      "population": 13000,
+      "nodeId": "n_b_pao_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_bul_1",
+      "name": "San Jose / Matungao",
+      "lgu": "Bulakan",
+      "zone": "coastal_lowland",
+      "lat": 14.798,
+      "lng": 120.883,
+      "population": 33000,
+      "nodeId": "n_b_bul_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_bul_2",
+      "name": "Pitpitan / Maysantol",
+      "lgu": "Bulakan",
+      "zone": "coastal_lowland",
+      "lat": 14.812,
+      "lng": 120.869,
+      "population": 26000,
+      "nodeId": "n_b_bul_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bul_3",
+      "name": "Taliptip / Bambang (Coastal)",
+      "lgu": "Bulakan",
+      "zone": "coastal_lowland",
+      "lat": 14.761,
+      "lng": 120.888,
+      "population": 22000,
+      "nodeId": "n_b_bul_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_gui_1",
+      "name": "Tabang / Sta. Rita",
+      "lgu": "Guiguinto",
+      "zone": "central_plains",
+      "lat": 14.847,
+      "lng": 120.868,
+      "population": 46000,
+      "nodeId": "n_b_gui_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_gui_2",
+      "name": "Tuktukan / Poblacion",
+      "lgu": "Guiguinto",
+      "zone": "central_plains",
+      "lat": 14.831,
+      "lng": 120.885,
+      "population": 39000,
+      "nodeId": "n_b_gui_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_gui_3",
+      "name": "Malibong Bata / Tiaong",
+      "lgu": "Guiguinto",
+      "zone": "central_plains",
+      "lat": 14.855,
+      "lng": 120.903,
+      "population": 28000,
+      "nodeId": "n_b_gui_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_bal_1",
+      "name": "Wawa / Borol 1st",
+      "lgu": "Balagtas",
+      "zone": "urban_south",
+      "lat": 14.814,
+      "lng": 120.909,
+      "population": 32000,
+      "nodeId": "n_b_bal_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bal_2",
+      "name": "Santol / Dalig",
+      "lgu": "Balagtas",
+      "zone": "urban_south",
+      "lat": 14.832,
+      "lng": 120.922,
+      "population": 26000,
+      "nodeId": "n_b_bal_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_bal_3",
+      "name": "Panginay / San Juan",
+      "lgu": "Balagtas",
+      "zone": "urban_south",
+      "lat": 14.804,
+      "lng": 120.901,
+      "population": 19000,
+      "nodeId": "n_b_bal_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_boc_1",
+      "name": "Lolomboy / Bunlo",
+      "lgu": "Bocaue",
+      "zone": "urban_south",
+      "lat": 14.793,
+      "lng": 120.929,
+      "population": 58000,
+      "nodeId": "n_b_boc_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_boc_2",
+      "name": "Taal / Tambubong",
+      "lgu": "Bocaue",
+      "zone": "urban_south",
+      "lat": 14.808,
+      "lng": 120.946,
+      "population": 49000,
+      "nodeId": "n_b_boc_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_boc_3",
+      "name": "Batia / Igulot",
+      "lgu": "Bocaue",
+      "zone": "urban_south",
+      "lat": 14.822,
+      "lng": 120.941,
+      "population": 34000,
+      "nodeId": "n_b_boc_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_mar_1",
+      "name": "Abangan Sur / Poblacion",
+      "lgu": "Marilao",
+      "zone": "urban_south",
+      "lat": 14.756,
+      "lng": 120.947,
+      "population": 92000,
+      "nodeId": "n_b_mar_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_mar_2",
+      "name": "Loma de Gato / Prenza",
+      "lgu": "Marilao",
+      "zone": "urban_south",
+      "lat": 14.773,
+      "lng": 120.985,
+      "population": 98000,
+      "nodeId": "n_b_mar_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_mar_3",
+      "name": "Saog / Lambakin",
+      "lgu": "Marilao",
+      "zone": "urban_south",
+      "lat": 14.763,
+      "lng": 120.961,
+      "population": 64000,
+      "nodeId": "n_b_mar_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_mey_1",
+      "name": "Saluysoy / Malhacan",
+      "lgu": "Meycauayan",
+      "zone": "urban_south",
+      "lat": 14.738,
+      "lng": 120.962,
+      "population": 88000,
+      "nodeId": "n_b_mey_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_mey_2",
+      "name": "Camalig / Perez / Bahay Pare",
+      "lgu": "Meycauayan",
+      "zone": "urban_south",
+      "lat": 14.751,
+      "lng": 120.996,
+      "population": 82000,
+      "nodeId": "n_b_mey_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_mey_3",
+      "name": "Bancal / Bayugo (Lowland)",
+      "lgu": "Meycauayan",
+      "zone": "urban_south",
+      "lat": 14.731,
+      "lng": 120.948,
+      "population": 55000,
+      "nodeId": "n_b_mey_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_oba_1",
+      "name": "Paliwas / Pag-asa",
+      "lgu": "Obando",
+      "zone": "coastal_lowland",
+      "lat": 14.709,
+      "lng": 120.938,
+      "population": 25000,
+      "nodeId": "n_b_oba_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_oba_2",
+      "name": "Tawiran / Paco",
+      "lgu": "Obando",
+      "zone": "coastal_lowland",
+      "lat": 14.721,
+      "lng": 120.928,
+      "population": 21000,
+      "nodeId": "n_b_oba_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_oba_3",
+      "name": "Binuangan / Salambao (Coastal)",
+      "lgu": "Obando",
+      "zone": "coastal_lowland",
+      "lat": 14.703,
+      "lng": 120.913,
+      "population": 14000,
+      "nodeId": "n_b_oba_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 3,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_stm_1",
+      "name": "Poblacion / Guyong",
+      "lgu": "Santa Maria",
+      "zone": "urban_south",
+      "lat": 14.821,
+      "lng": 120.958,
+      "population": 112000,
+      "nodeId": "n_b_stm_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_stm_2",
+      "name": "Cay Pombo / Pulong Buhangin",
+      "lgu": "Santa Maria",
+      "zone": "urban_south",
+      "lat": 14.848,
+      "lng": 120.985,
+      "population": 108000,
+      "nodeId": "n_b_stm_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_stm_3",
+      "name": "Catmon / Bulac",
+      "lgu": "Santa Maria",
+      "zone": "urban_south",
+      "lat": 14.837,
+      "lng": 120.967,
+      "population": 70000,
+      "nodeId": "n_b_stm_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_sjdm_1",
+      "name": "Muzon / Gaya-Gaya",
+      "lgu": "San Jose del Monte",
+      "zone": "upland_east",
+      "lat": 14.805,
+      "lng": 121.022,
+      "population": 235000,
+      "nodeId": "n_b_sjdm_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "b_sjdm_2",
+      "name": "Tungkong Mangga / Sto. Cristo",
+      "lgu": "San Jose del Monte",
+      "zone": "upland_east",
+      "lat": 14.812,
+      "lng": 121.069,
+      "population": 226000,
+      "nodeId": "n_b_sjdm_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "b_sjdm_3",
+      "name": "Minuyan / Sapang Palay",
+      "lgu": "San Jose del Monte",
+      "zone": "upland_east",
+      "lat": 14.844,
+      "lng": 121.051,
+      "population": 190000,
+      "nodeId": "n_b_sjdm_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_pla_1",
+      "name": "Banga 1st / Poblacion",
+      "lgu": "Plaridel",
+      "zone": "central_plains",
+      "lat": 14.886,
+      "lng": 120.858,
+      "population": 46000,
+      "nodeId": "n_b_pla_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_pla_2",
+      "name": "Sipat / Dampol",
+      "lgu": "Plaridel",
+      "zone": "central_plains",
+      "lat": 14.892,
+      "lng": 120.832,
+      "population": 36000,
+      "nodeId": "n_b_pla_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_pla_3",
+      "name": "Agnaya / Lumang Bayan",
+      "lgu": "Plaridel",
+      "zone": "central_plains",
+      "lat": 14.881,
+      "lng": 120.885,
+      "population": 32000,
+      "nodeId": "n_b_pla_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_pul_1",
+      "name": "Cutcot / Poblacion",
+      "lgu": "Pulilan",
+      "zone": "central_plains",
+      "lat": 14.902,
+      "lng": 120.849,
+      "population": 44000,
+      "nodeId": "n_b_pul_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_pul_2",
+      "name": "Dampol 1st / Lumbac",
+      "lgu": "Pulilan",
+      "zone": "central_plains",
+      "lat": 14.908,
+      "lng": 120.822,
+      "population": 34000,
+      "nodeId": "n_b_pul_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_pul_3",
+      "name": "Taal / Sto. Cristo",
+      "lgu": "Pulilan",
+      "zone": "central_plains",
+      "lat": 14.922,
+      "lng": 120.871,
+      "population": 30000,
+      "nodeId": "n_b_pul_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_bwa_1",
+      "name": "Poblacion / Bagong Nayon",
+      "lgu": "Baliwag",
+      "zone": "central_plains",
+      "lat": 14.956,
+      "lng": 120.896,
+      "population": 72000,
+      "nodeId": "n_b_bwa_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bwa_2",
+      "name": "Sabang / Tarcan",
+      "lgu": "Baliwag",
+      "zone": "central_plains",
+      "lat": 14.946,
+      "lng": 120.881,
+      "population": 54000,
+      "nodeId": "n_b_bwa_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bwa_3",
+      "name": "Tangos / Hinukay",
+      "lgu": "Baliwag",
+      "zone": "central_plains",
+      "lat": 14.974,
+      "lng": 120.876,
+      "population": 42000,
+      "nodeId": "n_b_bwa_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bus_1",
+      "name": "Poblacion / Tanawan",
+      "lgu": "Bustos",
+      "zone": "central_plains",
+      "lat": 14.955,
+      "lng": 120.916,
+      "population": 32000,
+      "nodeId": "n_b_bus_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bus_2",
+      "name": "Tibagan / Bonga Mayor",
+      "lgu": "Bustos",
+      "zone": "central_plains",
+      "lat": 14.951,
+      "lng": 120.941,
+      "population": 25000,
+      "nodeId": "n_b_bus_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_bus_3",
+      "name": "Malamig / Liciada",
+      "lgu": "Bustos",
+      "zone": "central_plains",
+      "lat": 14.922,
+      "lng": 120.927,
+      "population": 20000,
+      "nodeId": "n_b_bus_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_pan_1",
+      "name": "Poblacion / Bunsuran 1st",
+      "lgu": "Pandi",
+      "zone": "central_plains",
+      "lat": 14.866,
+      "lng": 120.958,
+      "population": 62000,
+      "nodeId": "n_b_pan_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_pan_2",
+      "name": "Mapulang Lupa / Cacarong",
+      "lgu": "Pandi",
+      "zone": "central_plains",
+      "lat": 14.888,
+      "lng": 120.968,
+      "population": 52000,
+      "nodeId": "n_b_pan_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_pan_3",
+      "name": "Siling Bata / Bagong Barrio",
+      "lgu": "Pandi",
+      "zone": "central_plains",
+      "lat": 14.855,
+      "lng": 120.935,
+      "population": 41000,
+      "nodeId": "n_b_pan_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_ang_1",
+      "name": "Sta. Cruz / San Roque",
+      "lgu": "Angat",
+      "zone": "upland_east",
+      "lat": 14.929,
+      "lng": 121.031,
+      "population": 27000,
+      "nodeId": "n_b_ang_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_ang_2",
+      "name": "Marungko / Sulucan",
+      "lgu": "Angat",
+      "zone": "upland_east",
+      "lat": 14.941,
+      "lng": 121.005,
+      "population": 21000,
+      "nodeId": "n_b_ang_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_ang_3",
+      "name": "Banaban / Baybay",
+      "lgu": "Angat",
+      "zone": "upland_east",
+      "lat": 14.938,
+      "lng": 121.055,
+      "population": 17000,
+      "nodeId": "n_b_ang_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_nor_1",
+      "name": "Poblacion / Tigbe",
+      "lgu": "Norzagaray",
+      "zone": "upland_east",
+      "lat": 14.906,
+      "lng": 121.044,
+      "population": 56000,
+      "nodeId": "n_b_nor_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_nor_2",
+      "name": "Minuyan / Bigte",
+      "lgu": "Norzagaray",
+      "zone": "upland_east",
+      "lat": 14.872,
+      "lng": 121.048,
+      "population": 48000,
+      "nodeId": "n_b_nor_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_nor_3",
+      "name": "Matictic / San Lorenzo",
+      "lgu": "Norzagaray",
+      "zone": "upland_east",
+      "lat": 14.918,
+      "lng": 121.084,
+      "population": 32000,
+      "nodeId": "n_b_nor_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_srf_1",
+      "name": "Sampaloc / Poblacion",
+      "lgu": "San Rafael",
+      "zone": "central_plains",
+      "lat": 14.969,
+      "lng": 120.958,
+      "population": 42000,
+      "nodeId": "n_b_srf_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_srf_2",
+      "name": "Tambubong / Caingin",
+      "lgu": "San Rafael",
+      "zone": "central_plains",
+      "lat": 14.985,
+      "lng": 120.935,
+      "population": 34000,
+      "nodeId": "n_b_srf_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_srf_3",
+      "name": "Cruz na Daan / Mabalas-balas",
+      "lgu": "San Rafael",
+      "zone": "central_plains",
+      "lat": 15.012,
+      "lng": 120.956,
+      "population": 27000,
+      "nodeId": "n_b_srf_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_sil_1",
+      "name": "Poblacion / Anyatam",
+      "lgu": "San Ildefonso",
+      "zone": "central_plains",
+      "lat": 15.078,
+      "lng": 120.941,
+      "population": 47000,
+      "nodeId": "n_b_sil_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_sil_2",
+      "name": "Malipampang / Maasim",
+      "lgu": "San Ildefonso",
+      "zone": "central_plains",
+      "lat": 15.041,
+      "lng": 120.947,
+      "population": 38000,
+      "nodeId": "n_b_sil_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_sil_3",
+      "name": "Akle / Garlang",
+      "lgu": "San Ildefonso",
+      "zone": "central_plains",
+      "lat": 15.086,
+      "lng": 121.008,
+      "population": 30000,
+      "nodeId": "n_b_sil_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_smg_1",
+      "name": "Poblacion / San Jose",
+      "lgu": "San Miguel",
+      "zone": "central_plains",
+      "lat": 15.146,
+      "lng": 120.978,
+      "population": 68000,
+      "nodeId": "n_b_smg_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "b_smg_2",
+      "name": "Camias / Salangan",
+      "lgu": "San Miguel",
+      "zone": "central_plains",
+      "lat": 15.164,
+      "lng": 120.959,
+      "population": 58000,
+      "nodeId": "n_b_smg_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "b_smg_3",
+      "name": "Sibul / Biak-na-Bato",
+      "lgu": "San Miguel",
+      "zone": "central_plains",
+      "lat": 15.166,
+      "lng": 121.052,
+      "population": 46000,
+      "nodeId": "n_b_smg_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_drt_1",
+      "name": "Pulong Sampalok",
+      "lgu": "Doña Remedios Trinidad",
+      "zone": "upland_east",
+      "lat": 15.004,
+      "lng": 121.087,
+      "population": 12000,
+      "nodeId": "n_b_drt_1",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_drt_2",
+      "name": "Camachile / Bayabas",
+      "lgu": "Doña Remedios Trinidad",
+      "zone": "upland_east",
+      "lat": 14.972,
+      "lng": 121.074,
+      "population": 9000,
+      "nodeId": "n_b_drt_2",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "b_drt_3",
+      "name": "Kalawakan / Talbak",
+      "lgu": "Doña Remedios Trinidad",
+      "zone": "upland_east",
+      "lat": 15.085,
+      "lng": 121.112,
+      "population": 7000,
+      "nodeId": "n_b_drt_3",
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    }
+  ],
+  "roadNodes": [
+    {
+      "id": "n_hub_malolos",
+      "lat": 14.8527,
+      "lng": 120.816,
+      "label": "PDRRMO Capitol HQ (Malolos)"
+    },
+    {
+      "id": "n_hub_calumpit",
+      "lat": 14.918,
+      "lng": 120.774,
+      "label": "Calumpit Elevated Staging (NLEX/MacArthur)"
+    },
+    {
+      "id": "n_hub_hagonoy",
+      "lat": 14.8365,
+      "lng": 120.736,
+      "label": "Hagonoy Poblacion Staging"
+    },
+    {
+      "id": "n_hub_paombong",
+      "lat": 14.8325,
+      "lng": 120.7905,
+      "label": "Paombong Municipal Hall"
+    },
+    {
+      "id": "n_hub_bulakan",
+      "lat": 14.7935,
+      "lng": 120.8795,
+      "label": "Bulakan Municipal Staging"
+    },
+    {
+      "id": "n_hub_guiguinto",
+      "lat": 14.8445,
+      "lng": 120.8735,
+      "label": "Guiguinto NLEX Tabang Hub"
+    },
+    {
+      "id": "n_hub_balagtas",
+      "lat": 14.822,
+      "lng": 120.9105,
+      "label": "Balagtas NLEX Exit Staging"
+    },
+    {
+      "id": "n_hub_bocaue",
+      "lat": 14.7975,
+      "lng": 120.941,
+      "label": "Bocaue NLEX / Philippine Arena Hub"
+    },
+    {
+      "id": "n_hub_marilao",
+      "lat": 14.765,
+      "lng": 120.968,
+      "label": "Marilao NLEX / Loma de Gato Hub"
+    },
+    {
+      "id": "n_hub_meycauayan",
+      "lat": 14.742,
+      "lng": 120.972,
+      "label": "Meycauayan NLEX East Hub"
+    },
+    {
+      "id": "n_hub_obando",
+      "lat": 14.7075,
+      "lng": 120.9375,
+      "label": "Obando Town Center Staging"
+    },
+    {
+      "id": "n_hub_stamaria",
+      "lat": 14.8195,
+      "lng": 120.957,
+      "label": "Santa Maria Municipal Hub"
+    },
+    {
+      "id": "n_hub_sjdm",
+      "lat": 14.814,
+      "lng": 121.0455,
+      "label": "San Jose del Monte City Hall Hub"
+    },
+    {
+      "id": "n_hub_plaridel",
+      "lat": 14.8895,
+      "lng": 120.8615,
+      "label": "Plaridel Bypass Junction Hub"
+    },
+    {
+      "id": "n_hub_pulilan",
+      "lat": 14.9045,
+      "lng": 120.8485,
+      "label": "Pulilan NLEX Exit Hub"
+    },
+    {
+      "id": "n_hub_baliwag",
+      "lat": 14.955,
+      "lng": 120.8975,
+      "label": "Baliwag City Hall / DRRMO Hub"
+    },
+    {
+      "id": "n_hub_bustos",
+      "lat": 14.9555,
+      "lng": 120.9165,
+      "label": "Bustos Municipal Hub"
+    },
+    {
+      "id": "n_hub_pandi",
+      "lat": 14.8655,
+      "lng": 120.957,
+      "label": "Pandi Municipal Hall Hub"
+    },
+    {
+      "id": "n_hub_angat",
+      "lat": 14.9285,
+      "lng": 121.0305,
+      "label": "Angat Municipal Hub"
+    },
+    {
+      "id": "n_hub_norzagaray",
+      "lat": 14.9085,
+      "lng": 121.0465,
+      "label": "Norzagaray Municipal Hub"
+    },
+    {
+      "id": "n_hub_sanrafael",
+      "lat": 14.9625,
+      "lng": 120.961,
+      "label": "San Rafael Maharlika Hub"
+    },
+    {
+      "id": "n_hub_sanildefonso",
+      "lat": 15.0785,
+      "lng": 120.9415,
+      "label": "San Ildefonso Municipal Hub"
+    },
+    {
+      "id": "n_hub_sanmiguel",
+      "lat": 15.1455,
+      "lng": 120.978,
+      "label": "San Miguel Municipal Hub"
+    },
+    {
+      "id": "n_hub_drt",
+      "lat": 15.0045,
+      "lng": 121.0875,
+      "label": "Doña Remedios Trinidad Hub"
+    },
+    {
+      "id": "n_b_mal_1",
+      "lat": 14.855,
+      "lng": 120.822,
+      "label": "Guinhawa / Mojon (Malolos)"
+    },
+    {
+      "id": "n_b_mal_2",
+      "lat": 14.864,
+      "lng": 120.834,
+      "label": "Sumapang Matanda / Dakila"
+    },
+    {
+      "id": "n_b_mal_3",
+      "lat": 14.787,
+      "lng": 120.812,
+      "label": "Pamarawan / Caliligawan (Coastal)"
+    },
+    {
+      "id": "n_b_cal_1",
+      "lat": 14.901,
+      "lng": 120.785,
+      "label": "Iba O'Este / Longos"
+    },
+    {
+      "id": "n_b_cal_2",
+      "lat": 14.929,
+      "lng": 120.742,
+      "label": "Frances / Meysulao (Riverbank)"
+    },
+    {
+      "id": "n_b_cal_3",
+      "lat": 14.909,
+      "lng": 120.805,
+      "label": "San Marcos / Balungao"
+    },
+    {
+      "id": "n_b_hag_1",
+      "lat": 14.839,
+      "lng": 120.733,
+      "label": "San Sebastian / Sto. Niño"
+    },
+    {
+      "id": "n_b_hag_2",
+      "lat": 14.857,
+      "lng": 120.749,
+      "label": "San Juan / Sta. Elena"
+    },
+    {
+      "id": "n_b_hag_3",
+      "lat": 14.791,
+      "lng": 120.715,
+      "label": "Pugad / Tibaguin (Coastal Island)"
+    },
+    {
+      "id": "n_b_pao_1",
+      "lat": 14.834,
+      "lng": 120.789,
+      "label": "Poblacion / San Isidro I"
+    },
+    {
+      "id": "n_b_pao_2",
+      "lat": 14.853,
+      "lng": 120.786,
+      "label": "Kapitangan / Sto. Rosario"
+    },
+    {
+      "id": "n_b_pao_3",
+      "lat": 14.795,
+      "lng": 120.774,
+      "label": "Masukol / Santa Cruz (Coastal)"
+    },
+    {
+      "id": "n_b_bul_1",
+      "lat": 14.798,
+      "lng": 120.883,
+      "label": "San Jose / Matungao"
+    },
+    {
+      "id": "n_b_bul_2",
+      "lat": 14.812,
+      "lng": 120.869,
+      "label": "Pitpitan / Maysantol"
+    },
+    {
+      "id": "n_b_bul_3",
+      "lat": 14.761,
+      "lng": 120.888,
+      "label": "Taliptip / Bambang (Coastal)"
+    },
+    {
+      "id": "n_b_gui_1",
+      "lat": 14.847,
+      "lng": 120.868,
+      "label": "Tabang / Sta. Rita"
+    },
+    {
+      "id": "n_b_gui_2",
+      "lat": 14.831,
+      "lng": 120.885,
+      "label": "Tuktukan / Poblacion"
+    },
+    {
+      "id": "n_b_gui_3",
+      "lat": 14.855,
+      "lng": 120.903,
+      "label": "Malibong Bata / Tiaong"
+    },
+    {
+      "id": "n_b_bal_1",
+      "lat": 14.814,
+      "lng": 120.909,
+      "label": "Wawa / Borol 1st"
+    },
+    {
+      "id": "n_b_bal_2",
+      "lat": 14.832,
+      "lng": 120.922,
+      "label": "Santol / Dalig"
+    },
+    {
+      "id": "n_b_bal_3",
+      "lat": 14.804,
+      "lng": 120.901,
+      "label": "Panginay / San Juan"
+    },
+    {
+      "id": "n_b_boc_1",
+      "lat": 14.793,
+      "lng": 120.929,
+      "label": "Lolomboy / Bunlo"
+    },
+    {
+      "id": "n_b_boc_2",
+      "lat": 14.808,
+      "lng": 120.946,
+      "label": "Taal / Tambubong"
+    },
+    {
+      "id": "n_b_boc_3",
+      "lat": 14.822,
+      "lng": 120.941,
+      "label": "Batia / Igulot"
+    },
+    {
+      "id": "n_b_mar_1",
+      "lat": 14.756,
+      "lng": 120.947,
+      "label": "Abangan Sur / Poblacion"
+    },
+    {
+      "id": "n_b_mar_2",
+      "lat": 14.773,
+      "lng": 120.985,
+      "label": "Loma de Gato / Prenza"
+    },
+    {
+      "id": "n_b_mar_3",
+      "lat": 14.763,
+      "lng": 120.961,
+      "label": "Saog / Lambakin"
+    },
+    {
+      "id": "n_b_mey_1",
+      "lat": 14.738,
+      "lng": 120.962,
+      "label": "Saluysoy / Malhacan"
+    },
+    {
+      "id": "n_b_mey_2",
+      "lat": 14.751,
+      "lng": 120.996,
+      "label": "Camalig / Perez / Bahay Pare"
+    },
+    {
+      "id": "n_b_mey_3",
+      "lat": 14.731,
+      "lng": 120.948,
+      "label": "Bancal / Bayugo (Lowland)"
+    },
+    {
+      "id": "n_b_oba_1",
+      "lat": 14.709,
+      "lng": 120.938,
+      "label": "Paliwas / Pag-asa"
+    },
+    {
+      "id": "n_b_oba_2",
+      "lat": 14.721,
+      "lng": 120.928,
+      "label": "Tawiran / Paco"
+    },
+    {
+      "id": "n_b_oba_3",
+      "lat": 14.703,
+      "lng": 120.913,
+      "label": "Binuangan / Salambao (Coastal)"
+    },
+    {
+      "id": "n_b_stm_1",
+      "lat": 14.821,
+      "lng": 120.958,
+      "label": "Poblacion / Guyong"
+    },
+    {
+      "id": "n_b_stm_2",
+      "lat": 14.848,
+      "lng": 120.985,
+      "label": "Cay Pombo / Pulong Buhangin"
+    },
+    {
+      "id": "n_b_stm_3",
+      "lat": 14.837,
+      "lng": 120.967,
+      "label": "Catmon / Bulac"
+    },
+    {
+      "id": "n_b_sjdm_1",
+      "lat": 14.805,
+      "lng": 121.022,
+      "label": "Muzon / Gaya-Gaya"
+    },
+    {
+      "id": "n_b_sjdm_2",
+      "lat": 14.812,
+      "lng": 121.069,
+      "label": "Tungkong Mangga / Sto. Cristo"
+    },
+    {
+      "id": "n_b_sjdm_3",
+      "lat": 14.844,
+      "lng": 121.051,
+      "label": "Minuyan / Sapang Palay"
+    },
+    {
+      "id": "n_b_pla_1",
+      "lat": 14.886,
+      "lng": 120.858,
+      "label": "Banga 1st / Poblacion"
+    },
+    {
+      "id": "n_b_pla_2",
+      "lat": 14.892,
+      "lng": 120.832,
+      "label": "Sipat / Dampol"
+    },
+    {
+      "id": "n_b_pla_3",
+      "lat": 14.881,
+      "lng": 120.885,
+      "label": "Agnaya / Lumang Bayan"
+    },
+    {
+      "id": "n_b_pul_1",
+      "lat": 14.902,
+      "lng": 120.849,
+      "label": "Cutcot / Poblacion"
+    },
+    {
+      "id": "n_b_pul_2",
+      "lat": 14.908,
+      "lng": 120.822,
+      "label": "Dampol 1st / Lumbac"
+    },
+    {
+      "id": "n_b_pul_3",
+      "lat": 14.922,
+      "lng": 120.871,
+      "label": "Taal / Sto. Cristo"
+    },
+    {
+      "id": "n_b_bwa_1",
+      "lat": 14.956,
+      "lng": 120.896,
+      "label": "Poblacion / Bagong Nayon"
+    },
+    {
+      "id": "n_b_bwa_2",
+      "lat": 14.946,
+      "lng": 120.881,
+      "label": "Sabang / Tarcan"
+    },
+    {
+      "id": "n_b_bwa_3",
+      "lat": 14.974,
+      "lng": 120.876,
+      "label": "Tangos / Hinukay"
+    },
+    {
+      "id": "n_b_bus_1",
+      "lat": 14.955,
+      "lng": 120.916,
+      "label": "Poblacion / Tanawan"
+    },
+    {
+      "id": "n_b_bus_2",
+      "lat": 14.951,
+      "lng": 120.941,
+      "label": "Tibagan / Bonga Mayor"
+    },
+    {
+      "id": "n_b_bus_3",
+      "lat": 14.922,
+      "lng": 120.927,
+      "label": "Malamig / Liciada"
+    },
+    {
+      "id": "n_b_pan_1",
+      "lat": 14.866,
+      "lng": 120.958,
+      "label": "Poblacion / Bunsuran 1st"
+    },
+    {
+      "id": "n_b_pan_2",
+      "lat": 14.888,
+      "lng": 120.968,
+      "label": "Mapulang Lupa / Cacarong"
+    },
+    {
+      "id": "n_b_pan_3",
+      "lat": 14.855,
+      "lng": 120.935,
+      "label": "Siling Bata / Bagong Barrio"
+    },
+    {
+      "id": "n_b_ang_1",
+      "lat": 14.929,
+      "lng": 121.031,
+      "label": "Sta. Cruz / San Roque"
+    },
+    {
+      "id": "n_b_ang_2",
+      "lat": 14.941,
+      "lng": 121.005,
+      "label": "Marungko / Sulucan"
+    },
+    {
+      "id": "n_b_ang_3",
+      "lat": 14.938,
+      "lng": 121.055,
+      "label": "Banaban / Baybay"
+    },
+    {
+      "id": "n_b_nor_1",
+      "lat": 14.906,
+      "lng": 121.044,
+      "label": "Poblacion / Tigbe"
+    },
+    {
+      "id": "n_b_nor_2",
+      "lat": 14.872,
+      "lng": 121.048,
+      "label": "Minuyan / Bigte"
+    },
+    {
+      "id": "n_b_nor_3",
+      "lat": 14.918,
+      "lng": 121.084,
+      "label": "Matictic / San Lorenzo"
+    },
+    {
+      "id": "n_b_srf_1",
+      "lat": 14.969,
+      "lng": 120.958,
+      "label": "Sampaloc / Poblacion"
+    },
+    {
+      "id": "n_b_srf_2",
+      "lat": 14.985,
+      "lng": 120.935,
+      "label": "Tambubong / Caingin"
+    },
+    {
+      "id": "n_b_srf_3",
+      "lat": 15.012,
+      "lng": 120.956,
+      "label": "Cruz na Daan / Mabalas-balas"
+    },
+    {
+      "id": "n_b_sil_1",
+      "lat": 15.078,
+      "lng": 120.941,
+      "label": "Poblacion / Anyatam"
+    },
+    {
+      "id": "n_b_sil_2",
+      "lat": 15.041,
+      "lng": 120.947,
+      "label": "Malipampang / Maasim"
+    },
+    {
+      "id": "n_b_sil_3",
+      "lat": 15.086,
+      "lng": 121.008,
+      "label": "Akle / Garlang"
+    },
+    {
+      "id": "n_b_smg_1",
+      "lat": 15.146,
+      "lng": 120.978,
+      "label": "Poblacion / San Jose"
+    },
+    {
+      "id": "n_b_smg_2",
+      "lat": 15.164,
+      "lng": 120.959,
+      "label": "Camias / Salangan"
+    },
+    {
+      "id": "n_b_smg_3",
+      "lat": 15.166,
+      "lng": 121.052,
+      "label": "Sibul / Biak-na-Bato"
+    },
+    {
+      "id": "n_b_drt_1",
+      "lat": 15.004,
+      "lng": 121.087,
+      "label": "Pulong Sampalok"
+    },
+    {
+      "id": "n_b_drt_2",
+      "lat": 14.972,
+      "lng": 121.074,
+      "label": "Camachile / Bayabas"
+    },
+    {
+      "id": "n_b_drt_3",
+      "lat": 15.085,
+      "lng": 121.112,
+      "label": "Kalawakan / Talbak"
+    }
+  ],
+  "roadEdges": [
+    {
+      "id": "e_b_mal_1_access",
+      "from": "n_hub_malolos",
+      "to": "n_b_mal_1",
+      "name": "Malolos Local Access to Guinhawa / Mojon (Malolos)",
+      "lengthKm": 0.87,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_mal_2_access",
+      "from": "n_hub_malolos",
+      "to": "n_b_mal_2",
+      "name": "Malolos Local Access to Sumapang Matanda / Dakila",
+      "lengthKm": 2.88,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_mal_3_access",
+      "from": "n_hub_malolos",
+      "to": "n_b_mal_3",
+      "name": "Malolos Local Access to Pamarawan / Caliligawan (Coastal)",
+      "lengthKm": 9.15,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_cal_1_access",
+      "from": "n_hub_calumpit",
+      "to": "n_b_cal_1",
+      "name": "Calumpit Local Access to Iba O'Este / Longos",
+      "lengthKm": 2.79,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_cal_2_access",
+      "from": "n_hub_calumpit",
+      "to": "n_b_cal_2",
+      "name": "Calumpit Local Access to Frances / Meysulao (Riverbank)",
+      "lengthKm": 4.56,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_cal_3_access",
+      "from": "n_hub_calumpit",
+      "to": "n_b_cal_3",
+      "name": "Calumpit Local Access to San Marcos / Balungao",
+      "lengthKm": 4.35,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_hag_1_access",
+      "from": "n_hub_hagonoy",
+      "to": "n_b_hag_1",
+      "name": "Hagonoy Local Access to San Sebastian / Sto. Niño",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_hag_2_access",
+      "from": "n_hub_hagonoy",
+      "to": "n_b_hag_2",
+      "name": "Hagonoy Local Access to San Juan / Sta. Elena",
+      "lengthKm": 3.34,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_hag_3_access",
+      "from": "n_hub_hagonoy",
+      "to": "n_b_hag_3",
+      "name": "Hagonoy Local Access to Pugad / Tibaguin (Coastal Island)",
+      "lengthKm": 6.93,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 3,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_pao_1_access",
+      "from": "n_hub_paombong",
+      "to": "n_b_pao_1",
+      "name": "Paombong Local Access to Poblacion / San Isidro I",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_pao_2_access",
+      "from": "n_hub_paombong",
+      "to": "n_b_pao_2",
+      "name": "Paombong Local Access to Kapitangan / Sto. Rosario",
+      "lengthKm": 2.91,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_pao_3_access",
+      "from": "n_hub_paombong",
+      "to": "n_b_pao_3",
+      "name": "Paombong Local Access to Masukol / Santa Cruz (Coastal)",
+      "lengthKm": 5.66,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_bul_1_access",
+      "from": "n_hub_bulakan",
+      "to": "n_b_bul_1",
+      "name": "Bulakan Local Access to San Jose / Matungao",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_bul_2_access",
+      "from": "n_hub_bulakan",
+      "to": "n_b_bul_2",
+      "name": "Bulakan Local Access to Pitpitan / Maysantol",
+      "lengthKm": 2.93,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_bul_3_access",
+      "from": "n_hub_bulakan",
+      "to": "n_b_bul_3",
+      "name": "Bulakan Local Access to Taliptip / Bambang (Coastal)",
+      "lengthKm": 4.66,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_gui_1_access",
+      "from": "n_hub_guiguinto",
+      "to": "n_b_gui_1",
+      "name": "Guiguinto Local Access to Tabang / Sta. Rita",
+      "lengthKm": 0.82,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_gui_2_access",
+      "from": "n_hub_guiguinto",
+      "to": "n_b_gui_2",
+      "name": "Guiguinto Local Access to Tuktukan / Poblacion",
+      "lengthKm": 2.43,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_gui_3_access",
+      "from": "n_hub_guiguinto",
+      "to": "n_b_gui_3",
+      "name": "Guiguinto Local Access to Malibong Bata / Tiaong",
+      "lengthKm": 4.22,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_bal_1_access",
+      "from": "n_hub_balagtas",
+      "to": "n_b_bal_1",
+      "name": "Balagtas Local Access to Wawa / Borol 1st",
+      "lengthKm": 1.13,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_bal_2_access",
+      "from": "n_hub_balagtas",
+      "to": "n_b_bal_2",
+      "name": "Balagtas Local Access to Santol / Dalig",
+      "lengthKm": 2.08,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_bal_3_access",
+      "from": "n_hub_balagtas",
+      "to": "n_b_bal_3",
+      "name": "Balagtas Local Access to Panginay / San Juan",
+      "lengthKm": 2.81,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_boc_1_access",
+      "from": "n_hub_bocaue",
+      "to": "n_b_boc_1",
+      "name": "Bocaue Local Access to Lolomboy / Bunlo",
+      "lengthKm": 1.73,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_boc_2_access",
+      "from": "n_hub_bocaue",
+      "to": "n_b_boc_2",
+      "name": "Bocaue Local Access to Taal / Tambubong",
+      "lengthKm": 1.61,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_boc_3_access",
+      "from": "n_hub_bocaue",
+      "to": "n_b_boc_3",
+      "name": "Bocaue Local Access to Batia / Igulot",
+      "lengthKm": 3.41,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_mar_1_access",
+      "from": "n_hub_marilao",
+      "to": "n_b_mar_1",
+      "name": "Marilao Local Access to Abangan Sur / Poblacion",
+      "lengthKm": 3.09,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_mar_2_access",
+      "from": "n_hub_marilao",
+      "to": "n_b_mar_2",
+      "name": "Marilao Local Access to Loma de Gato / Prenza",
+      "lengthKm": 2.54,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_mar_3_access",
+      "from": "n_hub_marilao",
+      "to": "n_b_mar_3",
+      "name": "Marilao Local Access to Saog / Lambakin",
+      "lengthKm": 0.98,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_mey_1_access",
+      "from": "n_hub_meycauayan",
+      "to": "n_b_mey_1",
+      "name": "Meycauayan Local Access to Saluysoy / Malhacan",
+      "lengthKm": 1.45,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_mey_2_access",
+      "from": "n_hub_meycauayan",
+      "to": "n_b_mey_2",
+      "name": "Meycauayan Local Access to Camalig / Perez / Bahay Pare",
+      "lengthKm": 3.46,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_mey_3_access",
+      "from": "n_hub_meycauayan",
+      "to": "n_b_mey_3",
+      "name": "Meycauayan Local Access to Bancal / Bayugo (Lowland)",
+      "lengthKm": 3.57,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_oba_1_access",
+      "from": "n_hub_obando",
+      "to": "n_b_oba_1",
+      "name": "Obando Local Access to Paliwas / Pag-asa",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_oba_2_access",
+      "from": "n_hub_obando",
+      "to": "n_b_oba_2",
+      "name": "Obando Local Access to Tawiran / Paco",
+      "lengthKm": 2.27,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_oba_3_access",
+      "from": "n_hub_obando",
+      "to": "n_b_oba_3",
+      "name": "Obando Local Access to Binuangan / Salambao (Coastal)",
+      "lengthKm": 3.35,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 3,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_b_stm_1_access",
+      "from": "n_hub_stamaria",
+      "to": "n_b_stm_1",
+      "name": "Santa Maria Local Access to Poblacion / Guyong",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_stm_2_access",
+      "from": "n_hub_stamaria",
+      "to": "n_b_stm_2",
+      "name": "Santa Maria Local Access to Cay Pombo / Pulong Buhangin",
+      "lengthKm": 5.46,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_stm_3_access",
+      "from": "n_hub_stamaria",
+      "to": "n_b_stm_3",
+      "name": "Santa Maria Local Access to Catmon / Bulac",
+      "lengthKm": 2.78,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_sjdm_1_access",
+      "from": "n_hub_sjdm",
+      "to": "n_b_sjdm_1",
+      "name": "San Jose del Monte Local Access to Muzon / Gaya-Gaya",
+      "lengthKm": 3.4,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_sjdm_2_access",
+      "from": "n_hub_sjdm",
+      "to": "n_b_sjdm_2",
+      "name": "San Jose del Monte Local Access to Tungkong Mangga / Sto. Cristo",
+      "lengthKm": 3.17,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_sjdm_3_access",
+      "from": "n_hub_sjdm",
+      "to": "n_b_sjdm_3",
+      "name": "San Jose del Monte Local Access to Minuyan / Sapang Palay",
+      "lengthKm": 4.23,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_pla_1_access",
+      "from": "n_hub_plaridel",
+      "to": "n_b_pla_1",
+      "name": "Plaridel Local Access to Banga 1st / Poblacion",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_pla_2_access",
+      "from": "n_hub_plaridel",
+      "to": "n_b_pla_2",
+      "name": "Plaridel Local Access to Sipat / Dampol",
+      "lengthKm": 3.98,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_pla_3_access",
+      "from": "n_hub_plaridel",
+      "to": "n_b_pla_3",
+      "name": "Plaridel Local Access to Agnaya / Lumang Bayan",
+      "lengthKm": 3.37,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_pul_1_access",
+      "from": "n_hub_pulilan",
+      "to": "n_b_pul_1",
+      "name": "Pulilan Local Access to Cutcot / Poblacion",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_pul_2_access",
+      "from": "n_hub_pulilan",
+      "to": "n_b_pul_2",
+      "name": "Pulilan Local Access to Dampol 1st / Lumbac",
+      "lengthKm": 3.59,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_pul_3_access",
+      "from": "n_hub_pulilan",
+      "to": "n_b_pul_3",
+      "name": "Pulilan Local Access to Taal / Sto. Cristo",
+      "lengthKm": 3.88,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_bwa_1_access",
+      "from": "n_hub_baliwag",
+      "to": "n_b_bwa_1",
+      "name": "Baliwag Local Access to Poblacion / Bagong Nayon",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_bwa_2_access",
+      "from": "n_hub_baliwag",
+      "to": "n_b_bwa_2",
+      "name": "Baliwag Local Access to Sabang / Tarcan",
+      "lengthKm": 2.54,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_bwa_3_access",
+      "from": "n_hub_baliwag",
+      "to": "n_b_bwa_3",
+      "name": "Baliwag Local Access to Tangos / Hinukay",
+      "lengthKm": 3.91,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_bus_1_access",
+      "from": "n_hub_bustos",
+      "to": "n_b_bus_1",
+      "name": "Bustos Local Access to Poblacion / Tanawan",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_bus_2_access",
+      "from": "n_hub_bustos",
+      "to": "n_b_bus_2",
+      "name": "Bustos Local Access to Tibagan / Bonga Mayor",
+      "lengthKm": 3.35,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_bus_3_access",
+      "from": "n_hub_bustos",
+      "to": "n_b_bus_3",
+      "name": "Bustos Local Access to Malamig / Liciada",
+      "lengthKm": 4.87,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_pan_1_access",
+      "from": "n_hub_pandi",
+      "to": "n_b_pan_1",
+      "name": "Pandi Local Access to Poblacion / Bunsuran 1st",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_pan_2_access",
+      "from": "n_hub_pandi",
+      "to": "n_b_pan_2",
+      "name": "Pandi Local Access to Mapulang Lupa / Cacarong",
+      "lengthKm": 3.46,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_pan_3_access",
+      "from": "n_hub_pandi",
+      "to": "n_b_pan_3",
+      "name": "Pandi Local Access to Siling Bata / Bagong Barrio",
+      "lengthKm": 3.3,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_ang_1_access",
+      "from": "n_hub_angat",
+      "to": "n_b_ang_1",
+      "name": "Angat Local Access to Sta. Cruz / San Roque",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_ang_2_access",
+      "from": "n_hub_angat",
+      "to": "n_b_ang_2",
+      "name": "Angat Local Access to Marungko / Sulucan",
+      "lengthKm": 3.84,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_ang_3_access",
+      "from": "n_hub_angat",
+      "to": "n_b_ang_3",
+      "name": "Angat Local Access to Banaban / Baybay",
+      "lengthKm": 3.55,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_nor_1_access",
+      "from": "n_hub_norzagaray",
+      "to": "n_b_nor_1",
+      "name": "Norzagaray Local Access to Poblacion / Tigbe",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_nor_2_access",
+      "from": "n_hub_norzagaray",
+      "to": "n_b_nor_2",
+      "name": "Norzagaray Local Access to Minuyan / Bigte",
+      "lengthKm": 5.08,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_nor_3_access",
+      "from": "n_hub_norzagaray",
+      "to": "n_b_nor_3",
+      "name": "Norzagaray Local Access to Matictic / San Lorenzo",
+      "lengthKm": 5.21,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_srf_1_access",
+      "from": "n_hub_sanrafael",
+      "to": "n_b_srf_1",
+      "name": "San Rafael Local Access to Sampaloc / Poblacion",
+      "lengthKm": 0.99,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_srf_2_access",
+      "from": "n_hub_sanrafael",
+      "to": "n_b_srf_2",
+      "name": "San Rafael Local Access to Tambubong / Caingin",
+      "lengthKm": 4.69,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_srf_3_access",
+      "from": "n_hub_sanrafael",
+      "to": "n_b_srf_3",
+      "name": "San Rafael Local Access to Cruz na Daan / Mabalas-balas",
+      "lengthKm": 6.91,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_sil_1_access",
+      "from": "n_hub_sanildefonso",
+      "to": "n_b_sil_1",
+      "name": "San Ildefonso Local Access to Poblacion / Anyatam",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_sil_2_access",
+      "from": "n_hub_sanildefonso",
+      "to": "n_b_sil_2",
+      "name": "San Ildefonso Local Access to Malipampang / Maasim",
+      "lengthKm": 5.26,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_sil_3_access",
+      "from": "n_hub_sanildefonso",
+      "to": "n_b_sil_3",
+      "name": "San Ildefonso Local Access to Akle / Garlang",
+      "lengthKm": 8.99,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_b_smg_1_access",
+      "from": "n_hub_sanmiguel",
+      "to": "n_b_smg_1",
+      "name": "San Miguel Local Access to Poblacion / San Jose",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_smg_2_access",
+      "from": "n_hub_sanmiguel",
+      "to": "n_b_smg_2",
+      "name": "San Miguel Local Access to Camias / Salangan",
+      "lengthKm": 3.62,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_b_smg_3_access",
+      "from": "n_hub_sanmiguel",
+      "to": "n_b_smg_3",
+      "name": "San Miguel Local Access to Sibul / Biak-na-Bato",
+      "lengthKm": 10.33,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_drt_1_access",
+      "from": "n_hub_drt",
+      "to": "n_b_drt_1",
+      "name": "Doña Remedios Trinidad Local Access to Pulong Sampalok",
+      "lengthKm": 0.8,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_drt_2_access",
+      "from": "n_hub_drt",
+      "to": "n_b_drt_2",
+      "name": "Doña Remedios Trinidad Local Access to Camachile / Bayabas",
+      "lengthKm": 4.87,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_b_drt_3_access",
+      "from": "n_hub_drt",
+      "to": "n_b_drt_3",
+      "name": "Doña Remedios Trinidad Local Access to Kalawakan / Talbak",
+      "lengthKm": 11.66,
+      "baseSpeedKmh": 34,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_1",
+      "from": "n_hub_meycauayan",
+      "to": "n_hub_marilao",
+      "name": "NLEX (Meycauayan-Marilao Viaduct)",
+      "lengthKm": 3.16,
+      "baseSpeedKmh": 75,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_2",
+      "from": "n_hub_marilao",
+      "to": "n_hub_bocaue",
+      "name": "NLEX (Marilao-Bocaue)",
+      "lengthKm": 5.66,
+      "baseSpeedKmh": 75,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_3",
+      "from": "n_hub_bocaue",
+      "to": "n_hub_balagtas",
+      "name": "NLEX (Bocaue-Balagtas)",
+      "lengthKm": 5.2,
+      "baseSpeedKmh": 75,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_4",
+      "from": "n_hub_balagtas",
+      "to": "n_hub_guiguinto",
+      "name": "NLEX (Balagtas-Tabang)",
+      "lengthKm": 5.73,
+      "baseSpeedKmh": 75,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_5",
+      "from": "n_hub_guiguinto",
+      "to": "n_hub_plaridel",
+      "name": "NLEX / Tabang-Plaridel Spur",
+      "lengthKm": 6.3,
+      "baseSpeedKmh": 65,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_6",
+      "from": "n_hub_plaridel",
+      "to": "n_hub_pulilan",
+      "name": "NLEX (Plaridel-Pulilan)",
+      "lengthKm": 2.65,
+      "baseSpeedKmh": 70,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_7",
+      "from": "n_hub_balagtas",
+      "to": "n_hub_pandi",
+      "name": "Plaridel Bypass (Balagtas-Pandi)",
+      "lengthKm": 8.49,
+      "baseSpeedKmh": 65,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_8",
+      "from": "n_hub_pandi",
+      "to": "n_hub_bustos",
+      "name": "Plaridel Bypass (Pandi-Bustos)",
+      "lengthKm": 13.31,
+      "baseSpeedKmh": 65,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_9",
+      "from": "n_hub_bustos",
+      "to": "n_hub_sanrafael",
+      "name": "Plaridel Bypass (Bustos-San Rafael)",
+      "lengthKm": 5.91,
+      "baseSpeedKmh": 65,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_10",
+      "from": "n_hub_meycauayan",
+      "to": "n_hub_marilao",
+      "name": "MacArthur Hwy (Meycauayan-Marilao)",
+      "lengthKm": 3.16,
+      "baseSpeedKmh": 38,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_11",
+      "from": "n_hub_marilao",
+      "to": "n_hub_bocaue",
+      "name": "MacArthur Hwy (Marilao-Bocaue)",
+      "lengthKm": 5.66,
+      "baseSpeedKmh": 38,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_12",
+      "from": "n_hub_bocaue",
+      "to": "n_hub_balagtas",
+      "name": "MacArthur Hwy (Bocaue-Balagtas)",
+      "lengthKm": 5.2,
+      "baseSpeedKmh": 40,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_backbone_13",
+      "from": "n_hub_balagtas",
+      "to": "n_hub_guiguinto",
+      "name": "MacArthur Hwy (Balagtas-Guiguinto)",
+      "lengthKm": 5.73,
+      "baseSpeedKmh": 42,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_backbone_14",
+      "from": "n_hub_guiguinto",
+      "to": "n_hub_malolos",
+      "name": "MacArthur Hwy (Tabang-Malolos)",
+      "lengthKm": 7.62,
+      "baseSpeedKmh": 45,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_15",
+      "from": "n_hub_malolos",
+      "to": "n_hub_calumpit",
+      "name": "MacArthur Hwy (Malolos-Calumpit)",
+      "lengthKm": 10.43,
+      "baseSpeedKmh": 42,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_16",
+      "from": "n_hub_malolos",
+      "to": "n_hub_plaridel",
+      "name": "Malolos-Plaridel Provincial Rd",
+      "lengthKm": 7.78,
+      "baseSpeedKmh": 45,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_17",
+      "from": "n_hub_pulilan",
+      "to": "n_hub_calumpit",
+      "name": "Pulilan-Calumpit Regional Rd",
+      "lengthKm": 9.94,
+      "baseSpeedKmh": 44,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_backbone_18",
+      "from": "n_hub_malolos",
+      "to": "n_hub_paombong",
+      "name": "Malolos-Paombong Rd",
+      "lengthKm": 4.32,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_19",
+      "from": "n_hub_paombong",
+      "to": "n_hub_hagonoy",
+      "name": "Paombong-Hagonoy Provincial Rd",
+      "lengthKm": 7.17,
+      "baseSpeedKmh": 35,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_20",
+      "from": "n_hub_calumpit",
+      "to": "n_hub_hagonoy",
+      "name": "Calumpit-Hagonoy Rd",
+      "lengthKm": 12.13,
+      "baseSpeedKmh": 36,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_21",
+      "from": "n_hub_malolos",
+      "to": "n_hub_bulakan",
+      "name": "Malolos-Bulakan Coastal Rd",
+      "lengthKm": 11.57,
+      "baseSpeedKmh": 38,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_22",
+      "from": "n_hub_guiguinto",
+      "to": "n_hub_bulakan",
+      "name": "Guiguinto-Bulakan Rd",
+      "lengthKm": 6.96,
+      "baseSpeedKmh": 38,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_backbone_23",
+      "from": "n_hub_balagtas",
+      "to": "n_hub_bulakan",
+      "name": "Balagtas-Bulakan Rd",
+      "lengthKm": 5.61,
+      "baseSpeedKmh": 38,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 1,
+        "yr25": 2,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_24",
+      "from": "n_hub_meycauayan",
+      "to": "n_hub_obando",
+      "name": "Meycauayan-Obando Rd",
+      "lengthKm": 6.51,
+      "baseSpeedKmh": 32,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_25",
+      "from": "n_hub_bulakan",
+      "to": "n_hub_obando",
+      "name": "Bulakan-Obando Coastal Link",
+      "lengthKm": 13.93,
+      "baseSpeedKmh": 30,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 2,
+        "yr25": 3,
+        "yr100": 3
+      }
+    },
+    {
+      "id": "e_backbone_26",
+      "from": "n_hub_bocaue",
+      "to": "n_hub_stamaria",
+      "name": "Fortunato Halili Ave (Bocaue-Sta. Maria)",
+      "lengthKm": 3.65,
+      "baseSpeedKmh": 44,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_27",
+      "from": "n_hub_marilao",
+      "to": "n_hub_stamaria",
+      "name": "Marilao-Sta. Maria Rd",
+      "lengthKm": 7.53,
+      "baseSpeedKmh": 42,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_28",
+      "from": "n_hub_meycauayan",
+      "to": "n_hub_sjdm",
+      "name": "Meycauayan-Camalig-SJDM Rd",
+      "lengthKm": 13.72,
+      "baseSpeedKmh": 42,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_29",
+      "from": "n_hub_marilao",
+      "to": "n_hub_sjdm",
+      "name": "Loma de Gato-Muzon Rd",
+      "lengthKm": 12.15,
+      "baseSpeedKmh": 42,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_30",
+      "from": "n_hub_stamaria",
+      "to": "n_hub_sjdm",
+      "name": "Sta. Maria-Tungkong Mangga Rd",
+      "lengthKm": 11.63,
+      "baseSpeedKmh": 46,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_31",
+      "from": "n_hub_stamaria",
+      "to": "n_hub_pandi",
+      "name": "Sta. Maria-Pandi Rd",
+      "lengthKm": 6.24,
+      "baseSpeedKmh": 45,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_32",
+      "from": "n_hub_stamaria",
+      "to": "n_hub_norzagaray",
+      "name": "Sta. Maria-Norzagaray Rd",
+      "lengthKm": 16.84,
+      "baseSpeedKmh": 48,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_33",
+      "from": "n_hub_sjdm",
+      "to": "n_hub_norzagaray",
+      "name": "Quirino Hwy / Bigte-Norzagaray Rd",
+      "lengthKm": 12.82,
+      "baseSpeedKmh": 48,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 0
+      }
+    },
+    {
+      "id": "e_backbone_34",
+      "from": "n_hub_norzagaray",
+      "to": "n_hub_angat",
+      "name": "Norzagaray-Angat Rd",
+      "lengthKm": 3.43,
+      "baseSpeedKmh": 46,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_35",
+      "from": "n_hub_pandi",
+      "to": "n_hub_angat",
+      "name": "Pandi-Angat Rd",
+      "lengthKm": 12.88,
+      "baseSpeedKmh": 45,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_36",
+      "from": "n_hub_plaridel",
+      "to": "n_hub_baliwag",
+      "name": "Cagayan Valley Rd (Plaridel-Baliwag)",
+      "lengthKm": 10.06,
+      "baseSpeedKmh": 52,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_37",
+      "from": "n_hub_pulilan",
+      "to": "n_hub_baliwag",
+      "name": "Pulilan-Baliwag Rd",
+      "lengthKm": 9.39,
+      "baseSpeedKmh": 50,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_backbone_38",
+      "from": "n_hub_baliwag",
+      "to": "n_hub_bustos",
+      "name": "Baliwag-Bustos Bridge",
+      "lengthKm": 2.49,
+      "baseSpeedKmh": 45,
+      "isBridgeOrElevated": true,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_39",
+      "from": "n_hub_bustos",
+      "to": "n_hub_angat",
+      "name": "Bustos-Angat Rd",
+      "lengthKm": 15.38,
+      "baseSpeedKmh": 48,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_40",
+      "from": "n_hub_baliwag",
+      "to": "n_hub_sanrafael",
+      "name": "Cagayan Valley Rd (Baliwag-San Rafael)",
+      "lengthKm": 8.38,
+      "baseSpeedKmh": 55,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_41",
+      "from": "n_hub_angat",
+      "to": "n_hub_sanrafael",
+      "name": "Angat-San Rafael Rd",
+      "lengthKm": 10.21,
+      "baseSpeedKmh": 46,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_42",
+      "from": "n_hub_angat",
+      "to": "n_hub_drt",
+      "name": "Angat-DRT Mountain Rd",
+      "lengthKm": 12.73,
+      "baseSpeedKmh": 40,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_43",
+      "from": "n_hub_sanrafael",
+      "to": "n_hub_drt",
+      "name": "San Rafael-DRT Rd",
+      "lengthKm": 17.53,
+      "baseSpeedKmh": 42,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_44",
+      "from": "n_hub_sanrafael",
+      "to": "n_hub_sanildefonso",
+      "name": "Maharlika Hwy (San Rafael-San Ildefonso)",
+      "lengthKm": 15.94,
+      "baseSpeedKmh": 58,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    },
+    {
+      "id": "e_backbone_45",
+      "from": "n_hub_sanildefonso",
+      "to": "n_hub_sanmiguel",
+      "name": "Maharlika Hwy (San Ildefonso-San Miguel)",
+      "lengthKm": 10.27,
+      "baseSpeedKmh": 58,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 1,
+        "yr100": 2
+      }
+    },
+    {
+      "id": "e_backbone_46",
+      "from": "n_hub_sanildefonso",
+      "to": "n_hub_drt",
+      "name": "San Ildefonso-Akle-DRT Rd",
+      "lengthKm": 21.6,
+      "baseSpeedKmh": 40,
+      "isBridgeOrElevated": false,
+      "floodLevel": {
+        "normal": 0,
+        "yr5": 0,
+        "yr25": 0,
+        "yr100": 1
+      }
+    }
+  ],
+  "floodZones": [
+    {
+      "id": "fz_5_coastal_west",
+      "name": "Hagonoy-Paombong-Calumpit Lowland Basin (5-yr)",
+      "scenario": "yr5",
+      "level": 2,
+      "coordinates": [
+        [
+          14.945,
+          120.72
+        ],
+        [
+          14.942,
+          120.785
+        ],
+        [
+          14.872,
+          120.805
+        ],
+        [
+          14.825,
+          120.825
+        ],
+        [
+          14.775,
+          120.82
+        ],
+        [
+          14.775,
+          120.7
+        ],
+        [
+          14.865,
+          120.7
+        ]
+      ]
+    },
+    {
+      "id": "fz_5_obando_bulakan",
+      "name": "Obando-Meycauayan-Taliptip Tidal Zone (5-yr)",
+      "scenario": "yr5",
+      "level": 2,
+      "coordinates": [
+        [
+          14.78,
+          120.865
+        ],
+        [
+          14.775,
+          120.925
+        ],
+        [
+          14.742,
+          120.955
+        ],
+        [
+          14.695,
+          120.952
+        ],
+        [
+          14.695,
+          120.9
+        ],
+        [
+          14.745,
+          120.865
+        ]
+      ]
+    },
+    {
+      "id": "fz_25_west_expanded",
+      "name": "Western Bulacan Pampanga River Floodplain (25-yr)",
+      "scenario": "yr25",
+      "level": 3,
+      "coordinates": [
+        [
+          14.955,
+          120.715
+        ],
+        [
+          14.948,
+          120.838
+        ],
+        [
+          14.892,
+          120.848
+        ],
+        [
+          14.842,
+          120.858
+        ],
+        [
+          14.77,
+          120.855
+        ],
+        [
+          14.77,
+          120.695
+        ],
+        [
+          14.875,
+          120.695
+        ]
+      ]
+    },
+    {
+      "id": "fz_25_south_corridor",
+      "name": "Obando-Meycauayan-Marilao-Bocaue-Bulakan Floodplain (25-yr)",
+      "scenario": "yr25",
+      "level": 2,
+      "coordinates": [
+        [
+          14.825,
+          120.855
+        ],
+        [
+          14.82,
+          120.938
+        ],
+        [
+          14.772,
+          120.968
+        ],
+        [
+          14.732,
+          120.972
+        ],
+        [
+          14.692,
+          120.956
+        ],
+        [
+          14.692,
+          120.892
+        ],
+        [
+          14.755,
+          120.85
+        ]
+      ]
+    },
+    {
+      "id": "fz_25_north_sanmiguel",
+      "name": "San Miguel-Baliwag Riverine Corridor (25-yr)",
+      "scenario": "yr25",
+      "level": 1,
+      "coordinates": [
+        [
+          15.175,
+          120.94
+        ],
+        [
+          15.175,
+          120.995
+        ],
+        [
+          15.125,
+          120.992
+        ],
+        [
+          15.125,
+          120.945
+        ]
+      ]
+    },
+    {
+      "id": "fz_100_mega_lowland",
+      "name": "Extreme 100-yr Western & Southern Bulacan Inundation",
+      "scenario": "yr100",
+      "level": 3,
+      "coordinates": [
+        [
+          14.968,
+          120.71
+        ],
+        [
+          14.965,
+          120.895
+        ],
+        [
+          14.895,
+          120.915
+        ],
+        [
+          14.835,
+          120.948
+        ],
+        [
+          14.77,
+          120.978
+        ],
+        [
+          14.725,
+          120.978
+        ],
+        [
+          14.69,
+          120.96
+        ],
+        [
+          14.69,
+          120.885
+        ],
+        [
+          14.765,
+          120.83
+        ],
+        [
+          14.77,
+          120.69
+        ],
+        [
+          14.885,
+          120.69
+        ]
+      ]
+    },
+    {
+      "id": "fz_100_north_plain",
+      "name": "Extreme 100-yr San Miguel-San Ildefonso River Plain",
+      "scenario": "yr100",
+      "level": 2,
+      "coordinates": [
+        [
+          15.182,
+          120.93
+        ],
+        [
+          15.182,
+          121.005
+        ],
+        [
+          15.035,
+          120.975
+        ],
+        [
+          15.035,
+          120.92
+        ]
+      ]
+    }
+  ],
+  "mlModel": {
+    "featureNames": [
+      "west24h_mm",
+      "south24h_mm",
+      "north24h_mm",
+      "province72h_mm"
+    ],
+    "classes": [
+      "normal",
+      "yr5",
+      "yr25"
+    ],
+    "means": [
+      65,
+      60,
+      55,
+      145
+    ],
+    "stds": [
+      55,
+      50,
+      48,
+      120
+    ],
+    "coef": [
+      [
+        -1.45,
+        -1.25,
+        -0.85,
+        -1.6
+      ],
+      [
+        0.35,
+        0.3,
+        0.25,
+        0.4
+      ],
+      [
+        1.1,
+        0.95,
+        0.6,
+        1.2
+      ]
+    ],
+    "intercept": [
+      -0.35,
+      0.75,
+      -0.4
+    ],
+    "note": "Prototype logistic regression weights calibrated to PAGASA/NOAH rainfall scales. Phase 2 replaces these with cross-validated scikit-learn weights trained on historical Bulacan flood records."
+  }
+}
