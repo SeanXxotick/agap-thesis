@@ -1,6 +1,6 @@
 # Agap - Bulacan Flood-Scenario Rescue Pre-Positioning & Routing DSS
 
-MAT 399c Thesis I & II (Bulacan State University, BSM CS 3A-G1, Group 5).
+MAT 399c Thesis I & II (Bulacan State University, BSM CS 3A, Group 5).
 
 ## Repository Layout
 
