@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agap - Technical Mathematics &amp; Proofs Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0f172a;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --success: #0f766e;
+      --warning: #b45309;
+      --error: #be123c;
+      --chart-1: #2563eb;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .math-block { font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+    .math-inline { font-family: Georgia, "Times New Roman", serif; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.15; }
+    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+    .frac > span:last-child { padding: 1px 4px 0; }
+    .proof-body { display: none; }
+    .proof-card.open .proof-body { display: block; }
+    .proof-card.open .proof-chev { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+
+    <!-- Top Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <a href="./index.html" class="hover:underline">&larr; All Agap Guides</a>
+      <a href="./agap_plain_english_guide.html" class="font-semibold text-[var(--foreground)] hover:underline">Switch to Plain-English Interactive Guide &rarr;</a>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Technical Mathematics Reference
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)]">
+              BSM-CS 3A - Chapter 3 &amp; Oral Defense Companion
+            </span>
+          </div>
+          <h1 class="text-xl font-bold tracking-tight text-[var(--foreground)]">
+            Mathematical Foundations of Agap
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-3xl">
+            Complete formal definitions, MILP formulations, step-by-step proofs, named theorems, and interactive numerical verifications for the Bulacan Province flood-scenario rescue pre-positioning and routing framework.
+          </p>
+        </div>
+        <div class="text-xs bg-[var(--sidebar)] border border-[var(--border)] rounded-md px-3 py-2 space-y-0.5 font-mono">
+          <div class="font-semibold text-[var(--foreground)]">Core Pillars</div>
+          <div class="text-[var(--muted-foreground)]">1. Weighted Graphs &amp; Dijkstra</div>
+          <div class="text-[var(--muted-foreground)]">2. Softmax ML &amp; Calibration</div>
+          <div class="text-[var(--muted-foreground)]">3. Robust Minimax-Regret MILP</div>
+          <div class="text-[var(--muted-foreground)]">4. Submodularity &amp; LP Proofs</div>
+        </div>
+      </div>
+
+      <nav class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5" role="tablist">
+        <button data-tab="graph" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer transition">1. Scenario Graphs &amp; Routing</button>
+        <button data-tab="ml" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer transition">2. Softmax ML &amp; Calibration</button>
+        <button data-tab="milp" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer transition">3. MILP Formulations</button>
+        <button data-tab="proofs" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer transition">4. Key Theorems &amp; Proofs</button>
+        <button data-tab="workbench" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer transition">5. Worked Numeric Counterexample</button>
+        <button data-tab="mapping" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md border cursor-pointer transition">6. SOP-to-Math Blueprint</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1 -->
+    <section id="panel-graph" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold">1. Formal Scenario-Dependent Weighted Graph Model</h2>
+          <p class="mt-1 text-xs text-[var(--muted-foreground)]">
+            Maps Bulacan's OpenStreetMap drivable road network and Project NOAH flood hazard layers into a family of weighted graphs indexed by flood scenario <span class="math-inline"><i>s</i> &isin; &Omega; = {0, 5yr, 25yr, 100yr}</span> and vehicle class <span class="math-inline"><i>v</i> &isin; {amb, truck}</span>.
+          </p>
+        </div>
+
+        <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 space-y-3 math-block text-sm">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <strong>Definition 1 (Scenario Graph):</strong> For each scenario <i>s</i> &isin; &Omega; and vehicle class <i>v</i>, define
+              <div class="my-1.5 pl-4"><i>G</i><sub><i>s</i></sub>(<i>v</i>) = (<i>V</i>, <i>E</i><sub><i>s</i></sub>(<i>v</i>), <i>w</i><sub><i>s</i></sub>(&middot;; <i>v</i>)),</div>
+              where <i>V</i> is the set of road intersections (containing candidate staging hubs <i>J</i> &sube; <i>V</i> and barangay demand centroids <i>I</i> &sube; <i>V</i>), and each base road edge <i>e</i> &isin; <i>E</i> has length <i>L</i>(<i>e</i>) (km), free-flow speed <i>u</i>(<i>e</i>) (km/h), elevated/bridge flag <i>b</i>(<i>e</i>) &isin; {0, 1}, and NOAH flood depth class <i>h</i><sub><i>s</i></sub>(<i>e</i>) &isin; {0, 1, 2, 3}.
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">(1)</span>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 flex items-start justify-between gap-4">
+            <div>
+              <strong>Definition 2 (Edge Traversal Time, adapted from Green et al., 2017):</strong>
+              Let effective hazard be <i>h&#770;</i><sub><i>s</i></sub>(<i>e</i>) = 0 if <i>b</i>(<i>e</i>) = 1, and <i>h</i><sub><i>s</i></sub>(<i>e</i>) otherwise. The travel time in minutes is:
+              <div class="my-2 pl-4 space-y-1">
+                <div><i>w</i><sub><i>s</i></sub>(<i>e</i>; <i>v</i>) = 60 &middot; <i>L</i>(<i>e</i>) / <i>u</i>(<i>e</i>), &nbsp;&nbsp; if <i>h&#770;</i><sub><i>s</i></sub>(<i>e</i>) = 0 &nbsp;(dry or elevated bridge)</div>
+                <div><i>w</i><sub><i>s</i></sub>(<i>e</i>; <i>v</i>) = 60 &middot; <i>L</i>(<i>e</i>) / (0.55 &middot; <i>u</i>(<i>e</i>)), &nbsp;&nbsp; if <i>h&#770;</i><sub><i>s</i></sub>(<i>e</i>) = 1 and <i>v</i> = truck &nbsp;(NOAH Low &lt; 0.5m)</div>
+                <div><i>w</i><sub><i>s</i></sub>(<i>e</i>; <i>v</i>) = &infin; &nbsp;(edge removed from <i>E</i><sub><i>s</i></sub>), &nbsp;&nbsp; otherwise &nbsp;(<i>h&#770;</i><sub><i>s</i></sub>(<i>e</i>) &ge; 2, or <i>h&#770;</i><sub><i>s</i></sub>(<i>e</i>) = 1 for ambulance).</div>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">(2)</span>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 flex items-start justify-between gap-4">
+            <div>
+              <strong>Definition 3 (Shortest-Path Matrix, Coverage Sets &amp; Road-Isolated Barangays):</strong>
+              Let <i>t</i><sub><i>ji</i></sub><sup>(<i>s</i>)</sup> = min<sub><i>P</i>: <i>j</i> &rarr; <i>i</i></sub> &sum;<sub><i>e</i> &isin; <i>P</i></sub> <i>w</i><sub><i>s</i></sub>(<i>e</i>; <i>v</i>) denote the shortest passable travel time. Given threshold <i>T</i> &gt; 0 and safe dry hubs <i>J</i><sub>dry</sub>(<i>s</i>):
+              <div class="my-1.5 pl-4 space-y-1">
+                <div><strong>Coverage neighborhood:</strong> &nbsp; <i>N</i><sub><i>i</i></sub>(<i>s</i>) = { <i>j</i> &isin; <i>J</i><sub><i>S</i></sub> : <i>t</i><sub><i>ji</i></sub><sup>(<i>s</i>)</sup> &le; <i>T</i> }</div>
+                <div><strong>Road-isolated demand set:</strong> &nbsp; <i>I</i><sub>iso</sub>(<i>s</i>) = { <i>i</i> &isin; <i>I</i> : &forall; <i>j</i> &isin; <i>J</i><sub>dry</sub>(<i>s</i>), &nbsp; <i>t</i><sub><i>ji</i></sub><sup>(<i>s</i>)</sup> = &infin; }.</div>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">(3)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 space-y-2 text-xs">
+            <div class="font-bold text-sm text-[var(--foreground)]">Theorem (Optimality of Dijkstra's Algorithm)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Because every passable edge weight satisfies <span class="math-inline"><i>w</i><sub><i>s</i></sub>(<i>e</i>; <i>v</i>) &gt; 0</span> (strictly non-negative travel times), Dijkstra's greedy label-setting algorithm computes exact global shortest-path travel times <span class="math-inline"><i>t</i><sub><i>ji</i></sub><sup>(<i>s</i>)</sup></span> from each hub <span class="math-inline"><i>j</i></span> to all nodes in <span class="math-inline"><i>V</i></span>.
+            </p>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Why precompute offline?</strong> Running multi-source Dijkstra across all <span class="math-inline">|<i>J</i>|</span> hubs and <span class="math-inline">|&Omega;|</span> scenarios once in Python reduces the live browser data payload from ~30,000 raw OSM edges down to a compact <span class="math-inline">|<i>J</i>| &times; |<i>I</i>|</span> travel-time matrix.
+            </p>
+          </div>
+
+          <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 space-y-3 text-xs">
+            <div class="font-bold text-sm text-[var(--foreground)]">Interactive Complexity Estimator</div>
+            <div class="space-y-2">
+              <div class="flex justify-between"><label for="cxV">OSM Intersections |V|:</label><span id="cxVVal" class="font-mono tabular-nums font-bold">18,000</span></div>
+              <input id="cxV" type="range" min="100" max="40000" step="500" value="18000" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between"><label for="cxJ">Candidate Staging Hubs |J|:</label><span id="cxJVal" class="font-mono tabular-nums font-bold">35</span></div>
+              <input id="cxJ" type="range" min="10" max="80" step="5" value="35" class="w-full accent-[var(--primary)]" />
+            </div>
+            <div id="cxOutput" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-ml" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold">2. Probabilistic Classification &amp; Calibration Metrics</h2>
+          <p class="mt-1 text-xs text-[var(--muted-foreground)]">
+            Maps standardized rainfall and upstream river-discharge features <span class="math-inline"><b>x</b> &isin; R<sup><i>d</i></sup></span> into calibrated scenario probabilities <span class="math-inline">&pi;(<b>x</b>) = (&pi;<sub>0</sub>, &pi;<sub>5yr</sub>, &pi;<sub>25yr</sub>) &isin; &Delta;<sup>2</sup></span> (the 2-simplex).
+          </p>
+        </div>
+
+        <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 space-y-3 math-block text-sm">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <strong>Multinomial Logistic Regression (Softmax Model):</strong>
+              For standardized feature vector <i>x&#771;</i><sub><i>k</i></sub> = (<i>x</i><sub><i>k</i></sub> &minus; &mu;<sub><i>k</i></sub>) / &sigma;<sub><i>k</i></sub> and class <i>c</i> &isin; <i>C</i> = {0, 5yr, 25yr}:
+              <div class="my-2 pl-4">
+                <i>z</i><sub><i>c</i></sub>(<i>x&#771;</i>) = &beta;<sub><i>c</i>,0</sub> + <b>&beta;</b><sub><i>c</i></sub><sup>T</sup> <i>x&#771;</i>, &nbsp;&nbsp;&nbsp;&nbsp;
+                &pi;<sub><i>c</i></sub>(<i>x</i>) = <i>P</i>(<i>Y</i> = <i>c</i> | <i>x</i>) =
+                <span class="frac"><span>exp(<i>z</i><sub><i>c</i></sub> &minus; <i>z</i><sub>max</sub>)</span><span>&sum;<sub><i>k</i> &isin; <i>C</i></sub> exp(<i>z</i><sub><i>k</i></sub> &minus; <i>z</i><sub>max</sub>)</span></span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">(Subtracting <i>z</i><sub>max</sub> = max<sub><i>k</i></sub> <i>z</i><sub><i>k</i></sub> is the log-sum-exp trick ensuring numerical stability without changing probabilities.)</div>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">(4)</span>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 flex items-start justify-between gap-4">
+            <div>
+              <strong>L2-Regularized Negative Log-Likelihood (Strictly Convex Training Objective):</strong>
+              <div class="my-1.5 pl-4">
+                min<sub><b>B</b></sub> &nbsp; &minus;<span class="frac"><span>1</span><span><i>N</i></span></span> &sum;<sub><i>n</i>=1</sub><sup><i>N</i></sup> &sum;<sub><i>c</i> &isin; <i>C</i></sub> <b>1</b>[<i>y</i><sub><i>n</i></sub> = <i>c</i>] log &pi;<sub><i>c</i></sub>(<i>x</i><sub><i>n</i></sub>) &nbsp;+&nbsp; <span class="frac"><span>&lambda;</span><span>2</span></span> ||<b>B</b>||<sub><i>F</i></sub><sup>2</sup>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">Because the Hessian is positive definite for &lambda; &gt; 0, Multinomial Logistic Regression has a unique global minimum and naturally outputs well-behaved probability estimates.</div>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">(5)</span>
+          </div>
+
+          <div class="border-t border-[var(--border)] pt-3 flex items-start justify-between gap-4">
+            <div>
+              <strong>Proper Scoring Rules for Evaluation (SOP #3a):</strong>
+              Evaluated under <strong>Event-Block Cross-Validation</strong> (partitioning by storm episode/year so consecutive days of the same typhoon never leak between train and test folds):
+              <div class="my-1.5 pl-4 space-y-1">
+                <div><strong>Multi-class Brier Score:</strong> &nbsp; BS = (1/<i>N</i>) &sum;<sub><i>n</i>=1</sub><sup><i>N</i></sup> &sum;<sub><i>c</i> &isin; <i>C</i></sub> (&pi;<sub><i>n,c</i></sub> &minus; <b>1</b>[<i>y</i><sub><i>n</i></sub> = <i>c</i>])<sup>2</sup> &nbsp; (lower is better; 0 = perfect)</div>
+                <div><strong>Log-Loss (Cross-Entropy):</strong> &nbsp; LL = &minus;(1/<i>N</i>) &sum;<sub><i>n</i>=1</sub><sup><i>N</i></sup> log &pi;<sub><i>n, y<sub>n</sub></i></sub></div>
+                <div><strong>Macro-F1:</strong> &nbsp; Unweighted mean of F1 across all 3 flood tiers.</div>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">(6)</span>
+          </div>
+        </div>
+
+        <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm text-[var(--foreground)]">Interactive Softmax, Log-Loss &amp; Brier Score Calculator</span>
+            <label class="flex items-center gap-2">
+              <span class="text-[var(--muted-foreground)]">True Observed Storm Class (<i>y</i>):</span>
+              <select id="calcTrueClass" class="rounded border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-xs">
+                <option value="0">Class 0: Normal (Dry)</option>
+                <option value="1" selected>Class 1: 5-Year Flood</option>
+                <option value="2">Class 2: 25-Year Flood</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div><div class="flex justify-between mb-1"><span>Logit <i>z</i><sub>0</sub> (Normal)</span><span id="z0Val" class="font-mono font-bold">-1.0</span></div><input id="z0" type="range" min="-4" max="4" step="0.2" value="-1.0" class="w-full accent-[var(--primary)]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Logit <i>z</i><sub>1</sub> (5-Yr)</span><span id="z1Val" class="font-mono font-bold">1.2</span></div><input id="z1" type="range" min="-4" max="4" step="0.2" value="1.2" class="w-full accent-[var(--primary)]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Logit <i>z</i><sub>2</sub> (25-Yr)</span><span id="z2Val" class="font-mono font-bold">0.6</span></div><input id="z2" type="range" min="-4" max="4" step="0.2" value="0.6" class="w-full accent-[var(--primary)]" /></div>
+          </div>
+          <div id="softmaxReadout" class="p-3 rounded bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="panel-milp" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">3. Mixed-Integer Linear Programming (MILP) Formulations</h2>
+            <p class="mt-0.5 text-xs text-[var(--muted-foreground)]">Select a formulation to inspect its exact objective, constraints, and decision role in Chapter 3.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="milpSelector">
+            <button data-milp="regret" class="milp-btn px-2.5 py-1.5 text-xs font-semibold rounded border cursor-pointer">Minimax Regret (Primary)</button>
+            <button data-milp="maximin" class="milp-btn px-2.5 py-1.5 text-xs font-semibold rounded border cursor-pointer">Maximin (Worst-Case)</button>
+            <button data-milp="expected" class="milp-btn px-2.5 py-1.5 text-xs font-semibold rounded border cursor-pointer">Expected Coverage</button>
+            <button data-milp="det" class="milp-btn px-2.5 py-1.5 text-xs font-semibold rounded border cursor-pointer">Deterministic MCLP</button>
+          </div>
+        </div>
+
+        <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-3.5 text-xs grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">Sets &amp; Parameters</div>
+            <div><span class="math-inline"><i>I</i></span> : Bulacan barangays (~569); <span class="math-inline"><i>J</i></span> : candidate staging hubs (~30-40)</div>
+            <div><span class="math-inline"><i>S</i> &sube; &Omega;</span> : active flood scenarios from ML (<span class="math-inline">&pi;<sub><i>s</i></sub> &ge; &tau;</span> plus optional 100-yr)</div>
+            <div><span class="math-inline"><i>J</i><sub><i>S</i></sub> = {<i>j</i> &isin; <i>J</i> : &forall; <i>s</i> &isin; <i>S</i>, dry(<i>j</i>, <i>s</i>) = 1}</span> : hubs staying dry across all <i>s</i> &isin; <i>S</i></div>
+            <div><span class="math-inline"><i>w</i><sub><i>i,s</i></sub> &ge; 0</span> : flood-exposed population of barangay <i>i</i> in scenario <i>s</i></div>
+            <div><span class="math-inline"><i>p</i></span> : fleet size; <span class="math-inline"><i>T</i></span> : target response time; <span class="math-inline"><i>N</i><sub><i>i</i></sub>(<i>s</i>) = {<i>j</i> &isin; <i>J</i><sub><i>S</i></sub> : <i>t</i><sub><i>ji</i></sub><sup>(<i>s</i>)</sup> &le; <i>T</i>}</span></div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-[var(--foreground)]">Decision Variables</div>
+            <div><span class="math-inline"><i>x</i><sub><i>j</i></sub> &isin; {0, 1}</span> : 1 if a rescue vehicle is staged at hub <i>j</i> &isin; <i>J</i><sub><i>S</i></sub>, 0 otherwise</div>
+            <div><span class="math-inline"><i>y</i><sub><i>i,s</i></sub> &isin; [0, 1]</span> : 1 if barangay <i>i</i> is covered within <i>T</i> in scenario <i>s</i> (exact relaxation by Theorem 2)</div>
+            <div><span class="math-inline"><i>r</i> &ge; 0</span> (or <span class="math-inline"><i>z</i> &ge; 0</span>) : epigraph variable for max scenario regret (or min coverage)</div>
+            <div><span class="math-inline"><i>C</i><sub><i>s</i></sub><sup>*</sup></span> : exact single-scenario ideal optimum for scenario <i>s</i> (Stage 1 solve)</div>
+          </div>
+        </div>
+
+        <div id="milpDisplay" class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 math-block text-sm space-y-2.5"></div>
+
+        <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 space-y-2.5 text-xs">
+          <div class="font-bold text-sm text-[var(--foreground)]">Problem Size Calculator (Why HiGHS Solves Bulacan in Milliseconds)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><div class="flex justify-between mb-1"><span>Barangays |I|</span><span id="lpIVal" class="font-mono font-bold">569</span></div><input id="lpI" type="range" min="50" max="600" step="10" value="569" class="w-full accent-[var(--primary)]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Dry Hubs |J_S|</span><span id="lpJVal" class="font-mono font-bold">35</span></div><input id="lpJ" type="range" min="10" max="60" step="5" value="35" class="w-full accent-[var(--primary)]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Active Scenarios |S|</span><span id="lpSVal" class="font-mono font-bold">3</span></div><input id="lpS" type="range" min="1" max="4" step="1" value="3" class="w-full accent-[var(--primary)]" /></div>
+          </div>
+          <div id="lpSizeOut" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono tabular-nums"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="panel-proofs" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold">4. Step-by-Step Theorems &amp; Proofs (Whiteboard-Ready for Oral Exam)</h2>
+          <p class="mt-1 text-xs text-[var(--muted-foreground)]">Click any theorem to expand the full formal proof and understand why it matters for your thesis defense.</p>
+        </div>
+        <div id="proofsContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section id="panel-workbench" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold">5. Worked Numeric Verification: Greedy Failure &amp; Minimax Regret vs. Expected Coverage</h2>
+          <p class="mt-1 text-xs text-[var(--muted-foreground)]">
+            A small, hand-verifiable Bulacan-style instance (<span class="math-inline"><i>p</i> = 2</span> trucks, 4 zones, 2 scenarios) demonstrating <strong>(a)</strong> where Myopic Greedy strictly fails exact MILP, and <strong>(b)</strong> how ML scenario probability <span class="math-inline">&pi;<sub>25</sub></span> shifts Expected Coverage while Minimax Regret hedges cleanly.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-3.5 space-y-2">
+            <div class="font-bold text-[var(--foreground)]">Part A: Exact vs. Greedy Counterexample (Scenario 5-Yr, p = 2)</div>
+            <p class="text-[var(--muted-foreground)]">Demand weights: <i>B</i><sub>1</sub> = 30, <i>B</i><sub>2</sub> = 30, <i>B</i><sub>3</sub> = 25, <i>B</i><sub>4</sub> = 25 (Total = 110).</p>
+            <table class="w-full border-collapse border border-[var(--border)] tabular-nums">
+              <thead><tr class="bg-[var(--card)]"><th class="border-b border-[var(--border)] px-2 py-1 text-left">Hub</th><th class="border-b border-[var(--border)] px-2 py-1 text-left">Covers in 5-Yr</th><th class="border-b border-[var(--border)] px-2 py-1 text-right">Single-Hub Gain</th></tr></thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr><td class="px-2 py-1 font-mono font-bold">H1 (Bait)</td><td class="px-2 py-1">{B1, B2}</td><td class="px-2 py-1 text-right font-mono font-bold">60 (Highest!)</td></tr>
+                <tr><td class="px-2 py-1 font-mono font-bold">H2</td><td class="px-2 py-1">{B1, B3}</td><td class="px-2 py-1 text-right font-mono">55</td></tr>
+                <tr><td class="px-2 py-1 font-mono font-bold">H3</td><td class="px-2 py-1">{B2, B4}</td><td class="px-2 py-1 text-right font-mono">55</td></tr>
+              </tbody>
+            </table>
+            <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div><strong>Myopic Greedy Step 1:</strong> Picks <b>H1</b> (60 &gt; 55).</div>
+              <div><strong>Myopic Greedy Step 2:</strong> Adds H2 (+25 for B3) or H3 (+25 for B4) &rarr; Total = <strong>85 / 110 (77.3%)</strong>.</div>
+              <div><strong>Exact MILP (HiGHS):</strong> Skips H1 and chooses <b>{H2, H3}</b> &rarr; Covers {B1, B2, B3, B4} = <strong>110 / 110 (100%)</strong>!</div>
+              <div class="text-[var(--muted-foreground)]">Greedy Optimality Gap = (110 &minus; 85) / 110 = <strong>22.7%</strong> (consistent with Nemhauser-Wolsey-Fisher 63.2% lower bound, yet strictly suboptimal).</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-[var(--foreground)]">Part B: ML Probability &pi;<sub>25</sub> Sensitivity</div>
+              <span id="wbPiVal" class="font-mono tabular-nums font-bold text-[var(--chart-1)]">&pi;<sub>5</sub>=0.50, &pi;<sub>25</sub>=0.50</span>
+            </div>
+            <input id="wbPi" type="range" min="0" max="1" step="0.05" value="0.50" class="w-full accent-[var(--primary)]" />
+            <p class="text-[var(--muted-foreground)]">Three feasible hub plans under 5-Yr (<i>C</i><sub>5</sub><sup>*</sup> = 110) and 25-Yr (<i>C</i><sub>25</sub><sup>*</sup> = 150). Slide &pi;<sub>25</sub> to watch <strong>Expected Coverage</strong> switch decisions while <strong>Minimax Regret</strong> stays hedged!</p>
+            <table class="w-full border-collapse border border-[var(--border)] tabular-nums text-xs">
+              <thead><tr class="bg-[var(--card)]"><th class="border-b border-[var(--border)] px-2 py-1 text-left">Plan</th><th class="border-b border-[var(--border)] px-2 py-1 text-right">C(5yr)</th><th class="border-b border-[var(--border)] px-2 py-1 text-right">C(25yr)</th><th class="border-b border-[var(--border)] px-2 py-1 text-right">Max Regret</th><th class="border-b border-[var(--border)] px-2 py-1 text-right">E[C]</th></tr></thead>
+              <tbody id="wbTableBody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+            <div id="wbSummary" class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)] text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6 -->
+    <section id="panel-mapping" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold">6. Complete SOP-to-Mathematics &amp; Literature Map</h2>
+          <p class="mt-1 text-xs text-[var(--muted-foreground)]">Direct trace from each Specific Problem in your SOP to the exact mathematical object, theorem, solver method, and Chapter 4 metric.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse border border-[var(--border)] text-xs text-left">
+            <thead>
+              <tr class="bg-[var(--sidebar)] text-[var(--foreground)]">
+                <th class="border-b border-[var(--border)] px-3 py-2 font-semibold">SOP #</th>
+                <th class="border-b border-[var(--border)] px-3 py-2 font-semibold">Mathematical Object</th>
+                <th class="border-b border-[var(--border)] px-3 py-2 font-semibold">Named Theorems / Literature</th>
+                <th class="border-b border-[var(--border)] px-3 py-2 font-semibold">Chapter 4 Output / Proof</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="px-3 py-2 font-mono font-bold">SOP #1</td><td class="px-3 py-2">Scenario graph <i>G</i><sub><i>s</i></sub>(<i>v</i>), flood-exposed weights <i>w</i><sub><i>i,s</i></sub>, Robust MCLP MILP</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Church &amp; ReVelle (1974); Green et al. (2017); Yang et al. (2020); Daskin et al. (1997)</td><td class="px-3 py-2">Formal MILP, Theorem 1 (Nested Degeneracy), Theorem 2 (LP relaxation of <i>y</i><sub><i>i,s</i></sub>)</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold">SOP #2</td><td class="px-3 py-2">Softmax classifier &pi;(<b>x</b>), exact HiGHS MILP (dual simplex + branch-and-bound), Dijkstra</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Dijkstra optimality (<i>w</i> &ge; 0); strict convexity of L2 cross-entropy</td><td class="px-3 py-2">End-to-end pipeline: &pi;(<b>x</b>) &rarr; uncertainty set <i>S</i> &rarr; standby hubs, detours, <i>I</i><sub>iso</sub>(<i>s</i>)</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold">SOP #3(a)</td><td class="px-3 py-2">Multinomial LogReg &amp; Random Forest vs. PAGASA threshold rule</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Proper scoring rules (Brier Score, Log-Loss); Event-Block CV</td><td class="px-3 py-2">Out-of-sample Macro-F1, Brier Score, Log-Loss, reliability curves</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold">SOP #3(b)</td><td class="px-3 py-2">Exact Robust MILP vs. Expected, Deterministic, Greedy, Malolos HQ</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Nemhauser, Wolsey, &amp; Fisher (1978) (1 &minus; 1/<i>e</i>) submodular bound</td><td class="px-3 py-2">Flood-exposed coverage %, max regret, greedy optimality gap %, solve time (ms)</td></tr>
+              <tr><td class="px-3 py-2 font-mono font-bold">SOP #4</td><td class="px-3 py-2">Parametric sweep over <i>p</i>, <i>T</i>, <i>v</i>, 100-yr stress test in Agap PWA</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Pareto / sensitivity analysis + HiGHS-WASM client-side profiling</td><td class="px-3 py-2">Diminishing-returns curves (coverage vs. <i>p</i>), isolation counts, browser latency</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-4 text-xs space-y-1.5">
+          <div class="font-bold text-[var(--foreground)]">How HiGHS Actually Solves Your MILP Under the Hood (If Asked in Defense)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            1. <strong>Presolve:</strong> Drops zero-coverage variables (<span class="math-inline"><i>N</i><sub><i>i</i></sub>(<i>s</i>) = &empty;</span>) and tightens bounds. &nbsp;
+            2. <strong>LP Relaxation:</strong> Relaxes <span class="math-inline"><i>x</i><sub><i>j</i></sub> &isin; {0,1}</span> to <span class="math-inline">[0,1]</span> and solves via Dual Simplex to get a tight global upper/lower bound. &nbsp;
+            3. <strong>Cutting Planes &amp; Branch-and-Bound:</strong> Adds Gomory/clique cuts and branches on fractional <span class="math-inline"><i>x</i><sub><i>j</i></sub></span> until primal-dual gap = 0% (proven global optimum!). Because Theorem 2 keeps only <span class="math-inline">|<i>J</i><sub><i>S</i></sub>| &approx; 35</span> binary variables, HiGHS finishes in milliseconds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    function setTab(id) {
+      tabBtns.forEach((b) => {
+        const a = b.dataset.tab === id;
+        b.style.background = a ? "var(--primary)" : "var(--sidebar)";
+        b.style.color = a ? "var(--primary-foreground)" : "var(--foreground)";
+        b.style.borderColor = a ? "var(--primary)" : "var(--border)";
+      });
+      tabPanels.forEach((p) => p.classList.toggle("active", p.id === `panel-${id}`));
+    }
+    tabBtns.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    setTab("graph");
+
+    const cxV = document.getElementById("cxV"), cxJ = document.getElementById("cxJ");
+    function updateCx() {
+      const V = Number(cxV.value), E = Math.round(V * 1.45), J = Number(cxJ.value);
+      document.getElementById("cxVVal").textContent = V.toLocaleString();
+      document.getElementById("cxJVal").textContent = J;
+      const total4Scen = Math.round(J * (E + V * Math.log2(V))) * 4;
+      const matrixEntries = J * 569 * 4 * 2;
+      const jsonKb = Math.round((matrixEntries * 6) / 1024);
+      document.getElementById("cxOutput").innerHTML = `
+        <div>Estimated Edges |E| &approx; 1.45|V| = <strong>${E.toLocaleString()}</strong></div>
+        <div>Offline Dijkstra Ops (4 scenarios): <strong>~${(total4Scen / 1e6).toFixed(1)}M</strong> heap ops (runs once in Python)</div>
+        <div>Exported Travel-Time Matrix (569 brgy &times; 4 scen &times; 2 veh): <strong>${matrixEntries.toLocaleString()}</strong> cells (&approx; <strong>${jsonKb} KB</strong> JSON)</div>
+      `;
+    }
+    cxV.addEventListener("input", updateCx);
+    cxJ.addEventListener("input", updateCx);
+    updateCx();
+
+    const z0El = document.getElementById("z0"), z1El = document.getElementById("z1"), z2El = document.getElementById("z2"), yTrueEl = document.getElementById("calcTrueClass");
+    function updateSoftmax() {
+      const zs = [Number(z0El.value), Number(z1El.value), Number(z2El.value)];
+      document.getElementById("z0Val").textContent = zs[0].toFixed(1);
+      document.getElementById("z1Val").textContent = zs[1].toFixed(1);
+      document.getElementById("z2Val").textContent = zs[2].toFixed(1);
+      const zMax = Math.max(...zs);
+      const exps = zs.map((z) => Math.exp(z - zMax));
+      const sumE = exps.reduce((a, b) => a + b, 0);
+      const ps = exps.map((e) => e / sumE);
+      const y = Number(yTrueEl.value);
+      const brier = ps.reduce((acc, p, idx) => acc + Math.pow(p - (idx === y ? 1 : 0), 2), 0);
+      const logLoss = -Math.log(Math.max(1e-12, ps[y]));
+      document.getElementById("softmaxReadout").innerHTML = `
+        <div><strong>1. Shift by z_max = ${zMax.toFixed(1)}:</strong> exp(z - z_max) = [${exps.map((e) => e.toFixed(3)).join(", ")}], Sum = ${sumE.toFixed(3)}</div>
+        <div><strong>2. Softmax Probabilities:</strong> &pi;<sub>0</sub> = <strong>${(ps[0]*100).toFixed(1)}%</strong>, &nbsp; &pi;<sub>5yr</sub> = <strong>${(ps[1]*100).toFixed(1)}%</strong>, &nbsp; &pi;<sub>25yr</sub> = <strong>${(ps[2]*100).toFixed(1)}%</strong> &nbsp; (Sum = 100.0%)</div>
+        <div><strong>3. Brier Score (y = Class ${y}):</strong> ${ps.map((p, i) => `(${p.toFixed(3)} - ${i===y?1:0})²`).join(" + ")} = <strong>${brier.toFixed(4)}</strong></div>
+        <div><strong>4. Log-Loss (y = Class ${y}):</strong> &minus;ln(${ps[y].toFixed(4)}) = <strong>${logLoss.toFixed(4)}</strong> nats</div>
+      `;
+    }
+    [z0El, z1El, z2El, yTrueEl].forEach((el) => el.addEventListener("input", updateSoftmax));
+    updateSoftmax();
+
+    const MILP_MODELS = {
+      regret: {
+        title: "Model A: Two-Stage Robust Minimax Regret MCLP (Primary Formulation)",
+        stage1: "Stage 1 (Ideal Benchmark): For each s &isin; S, compute C<sub>s</sub><sup>*</sup> = max { &sum;<sub>i &isin; I</sub> w<sub>i,s</sub> y<sub>i,s</sub> : &sum;<sub>j &isin; J<sub>S</sub></sub> x<sub>j</sub> &le; p, &nbsp; y<sub>i,s</sub> &le; &sum;<sub>j &isin; N<sub>i</sub>(s)</sub> x<sub>j</sub> }.",
+        obj: "Minimize &nbsp; <i>r</i> &minus; &epsilon; &sum;<sub><i>s</i> &isin; <i>S</i></sub> &pi;&#770;<sub><i>s</i></sub> &sum;<sub><i>i</i> &isin; <i>I</i></sub> <i>w</i><sub><i>i,s</i></sub> <i>y</i><sub><i>i,s</i></sub>",
+        cons: [
+          "<i>r</i> + &sum;<sub><i>i</i> &isin; <i>I</i></sub> <i>w</i><sub><i>i,s</i></sub> <i>y</i><sub><i>i,s</i></sub> &ge; <i>C</i><sub><i>s</i></sub><sup>*</sup> &nbsp;&nbsp; &forall; <i>s</i> &isin; <i>S</i> &nbsp; (epigraph regret bound: <i>r</i> &ge; <i>C</i><sub><i>s</i></sub><sup>*</sup> &minus; <i>C</i>(<i>x</i>, <i>s</i>))",
+          "<i>y</i><sub><i>i,s</i></sub> &minus; &sum;<sub><i>j</i> &isin; <i>N</i><sub><i>i</i></sub>(<i>s</i>)</sub> <i>x</i><sub><i>j</i></sub> &le; 0 &nbsp;&nbsp; &forall; <i>i</i> &isin; <i>I</i>, &forall; <i>s</i> &isin; <i>S</i> &nbsp; (coverage linking)",
+          "&sum;<sub><i>j</i> &isin; <i>J</i><sub><i>S</i></sub></sub> <i>x</i><sub><i>j</i></sub> &le; <i>p</i> &nbsp; (fleet budget)",
+          "<i>x</i><sub><i>j</i></sub> &isin; {0, 1} &forall; <i>j</i> &isin; <i>J</i><sub><i>S</i></sub>, &nbsp; 0 &le; <i>y</i><sub><i>i,s</i></sub> &le; 1, &nbsp; <i>r</i> &ge; 0"
+        ],
+        note: "Why it is non-degenerate: Even when NOAH flood footprints are nested (5yr &sube; 25yr &sube; 100yr), regret R(x, s) = C_s* - C(x, s) is NOT monotonic in s. Pulling trucks inland minimizes 25-yr regret but incurs high 5-yr regret. The tiny tie-breaker &epsilon; = 10<sup>-3</sup> breaks equal-regret ties in favor of higher ML-expected coverage."
+      },
+      maximin: {
+        title: "Model B: Robust Maximin MCLP (Worst-Case Floor)",
+        stage1: "Single-stage epigraph LP maximizing minimum covered flood-exposed demand across active scenarios.",
+        obj: "Maximize &nbsp; <i>z</i> + &epsilon; &sum;<sub><i>s</i> &isin; <i>S</i></sub> &pi;&#770;<sub><i>s</i></sub> &sum;<sub><i>i</i> &isin; <i>I</i></sub> <i>w</i><sub><i>i,s</i></sub> <i>y</i><sub><i>i,s</i></sub>",
+        cons: [
+          "<i>z</i> &minus; &sum;<sub><i>i</i> &isin; <i>I</i></sub> <i>w</i><sub><i>i,s</i></sub> <i>y</i><sub><i>i,s</i></sub> &le; 0 &nbsp;&nbsp; &forall; <i>s</i> &isin; <i>S</i> &nbsp; (worst-case floor: <i>z</i> &le; <i>C</i>(<i>x</i>, <i>s</i>))",
+          "<i>y</i><sub><i>i,s</i></sub> &minus; &sum;<sub><i>j</i> &isin; <i>N</i><sub><i>i</i></sub>(<i>s</i>)</sub> <i>x</i><sub><i>j</i></sub> &le; 0 &nbsp;&nbsp; &forall; <i>i</i> &isin; <i>I</i>, &forall; <i>s</i> &isin; <i>S</i>",
+          "&sum;<sub><i>j</i> &isin; <i>J</i><sub><i>S</i></sub></sub> <i>x</i><sub><i>j</i></sub> &le; <i>p</i>",
+          "<i>x</i><sub><i>j</i></sub> &isin; {0, 1}, &nbsp; 0 &le; <i>y</i><sub><i>i,s</i></sub> &le; 1, &nbsp; <i>z</i> &ge; 0"
+        ],
+        note: "Caveat (Theorem 1): With scenario-invariant weights on nested flood maps, the worst scenario constraint dominates all others. With flood-exposed weights w_{i,s} (which grow with inundation!), lower scenarios have smaller total w_{i,s}, so Maximin can bind on the milder scenario (5-yr). Benchmarking Maximin vs. Minimax Regret highlights this mathematically."
+      },
+      expected: {
+        title: "Model C: Stochastic Expected-Coverage MCLP (ML Probability-Weighted)",
+        stage1: "Maximizes expected flood-exposed coverage using normalized ML probabilities &pi;&#770;<sub>s</sub> = &pi;<sub>s</sub> / &sum;<sub>k &isin; S</sub> &pi;<sub>k</sub>.",
+        obj: "Maximize &nbsp; &sum;<sub><i>s</i> &isin; <i>S</i></sub> &pi;&#770;<sub><i>s</i></sub> &sum;<sub><i>i</i> &isin; <i>I</i></sub> <i>w</i><sub><i>i,s</i></sub> <i>y</i><sub><i>i,s</i></sub>",
+        cons: [
+          "<i>y</i><sub><i>i,s</i></sub> &minus; &sum;<sub><i>j</i> &isin; <i>N</i><sub><i>i</i></sub>(<i>s</i>)</sub> <i>x</i><sub><i>j</i></sub> &le; 0 &nbsp;&nbsp; &forall; <i>i</i> &isin; <i>I</i>, &forall; <i>s</i> &isin; <i>S</i>",
+          "&sum;<sub><i>j</i> &isin; <i>J</i><sub><i>S</i></sub></sub> <i>x</i><sub><i>j</i></sub> &le; <i>p</i>",
+          "<i>x</i><sub><i>j</i></sub> &isin; {0, 1}, &nbsp; 0 &le; <i>y</i><sub><i>i,s</i></sub> &le; 1"
+        ],
+        note: "Directly risk-neutral and sensitive to ML probabilities &pi;_s. By Theorem 3, its objective is monotone submodular, so Greedy guarantees >= 63.2% of exact optimality. However, it can accept high regret in an unlikely but catastrophic scenario."
+      },
+      det: {
+        title: "Model D: Classical Deterministic MCLP (Church & ReVelle, 1974)",
+        stage1: "Single-scenario baseline using only the single most likely ML scenario s* = argmax_s &pi;_s.",
+        obj: "Maximize &nbsp; &sum;<sub><i>i</i> &isin; <i>I</i></sub> <i>w</i><sub><i>i, s*</i></sub> <i>y</i><sub><i>i</i></sub>",
+        cons: [
+          "<i>y</i><sub><i>i</i></sub> &minus; &sum;<sub><i>j</i> &isin; <i>N</i><sub><i>i</i></sub>(<i>s*</i>)</sub> <i>x</i><sub><i>j</i></sub> &le; 0 &nbsp;&nbsp; &forall; <i>i</i> &isin; <i>I</i>",
+          "&sum;<sub><i>j</i> &isin; <i>J</i><sub>dry</sub>(<i>s*</i>)</sub> <i>x</i><sub><i>j</i></sub> &le; <i>p</i>",
+          "<i>x</i><sub><i>j</i></sub> &isin; {0, 1}, &nbsp; 0 &le; <i>y</i><sub><i>i</i></sub> &le; 1"
+        ],
+        note: "Serves as our key baseline in SOP #3(b): measures the Value of Robustness (how much maximum regret we eliminate when we hedge across multiple plausible scenarios instead of trusting one point prediction)."
+      }
+    };
+    const milpBtns = document.querySelectorAll(".milp-btn");
+    function setMilp(key) {
+      milpBtns.forEach((b) => {
+        const a = b.dataset.milp === key;
+        b.style.background = a ? "var(--primary)" : "var(--sidebar)";
+        b.style.color = a ? "var(--primary-foreground)" : "var(--foreground)";
+        b.style.borderColor = a ? "var(--primary)" : "var(--border)";
+      });
+      const m = MILP_MODELS[key];
+      document.getElementById("milpDisplay").innerHTML = `
+        <div class="font-bold text-[var(--foreground)]">${m.title}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">${m.stage1}</div>
+        <div class="p-3 rounded bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+          <div class="font-semibold">${m.obj}</div>
+          <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] pt-1">Subject to:</div>
+          ${m.cons.map((c, idx) => `<div class="pl-4 flex justify-between gap-2"><span>${c}</span><span class="text-xs font-mono text-[var(--muted-foreground)]">(${idx + 1})</span></div>`).join("")}
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Mathematical Significance:</strong> ${m.note}</div>
+      `;
+    }
+    milpBtns.forEach((b) => b.addEventListener("click", () => setMilp(b.dataset.milp)));
+    setMilp("regret");
+
+    const lpI = document.getElementById("lpI"), lpJ = document.getElementById("lpJ"), lpS = document.getElementById("lpS");
+    function updateLpSize() {
+      const I = Number(lpI.value), J = Number(lpJ.value), S = Number(lpS.value);
+      document.getElementById("lpIVal").textContent = I;
+      document.getElementById("lpJVal").textContent = J;
+      document.getElementById("lpSVal").textContent = S;
+      document.getElementById("lpSizeOut").innerHTML = `
+        Binary variables (<i>x</i><sub><i>j</i></sub> only, via Theorem 2): <strong>${J}</strong> &nbsp;|&nbsp;
+        Continuous variables (<i>y</i><sub><i>i,s</i></sub>, <i>r</i>): <strong>${(I * S + 1).toLocaleString()}</strong> &nbsp;|&nbsp;
+        Total linear constraints: <strong>${(1 + S + I * S).toLocaleString()}</strong>
+      `;
+    }
+    [lpI, lpJ, lpS].forEach((el) => el.addEventListener("input", updateLpSize));
+    updateLpSize();
+
+    const PROOFS = [
+      {
+        title: "Theorem 1: Nested-Scenario Maximin Degeneracy (and Why Minimax Regret Fixes It)",
+        statement: "Suppose two flood scenarios s₁, s₂ satisfy nested road degradation E_{s₂} ⊆ E_{s₁} and w_{s₂}(e) ≥ w_{s₁}(e) for all e ∈ E_{s₂}, with scenario-invariant demand weights w_{i,s₁} = w_{i,s₂} = w_i ≥ 0. Then for every feasible hub placement x, C(x, s₂) ≤ C(x, s₁), and hence max_x min_{s ∈ {s₁, s₂}} C(x, s) = max_x C(x, s₂).",
+        steps: [
+          "<strong>Step 1 (Path monotonicity):</strong> Every passable path P from hub j to barangay i in G_{s₂} also exists in G_{s₁} because E_{s₂} ⊆ E_{s₁}. Since w_{s₁}(e) ≤ w_{s₂}(e) on every edge e ∈ P, the path length in G_{s₁} is at most its length in G_{s₂}. Taking the minimum over all j → i paths yields t_{ji}^{(s₁)} ≤ t_{ji}^{(s₂)}.",
+          "<strong>Step 2 (Neighborhood inclusion):</strong> For any time threshold T, if j ∈ N_i(s₂) then t_{ji}^{(s₁)} ≤ t_{ji}^{(s₂)} ≤ T, so j ∈ N_i(s₁). Thus N_i(s₂) ⊆ N_i(s₁) for every barangay i ∈ I.",
+          "<strong>Step 3 (Coverage domination):</strong> For any fixed x ∈ {0,1}^{|J_S|}, ∑_{j ∈ N_i(s₂)} x_j ≤ ∑_{j ∈ N_i(s₁)} x_j. Because optimal coverage sets y_{i,s}^*(x) = min(1, ∑_{j ∈ N_i(s)} x_j), we have y_{i,s₂}^*(x) ≤ y_{i,s₁}^*(x). Multiplying by w_i ≥ 0 and summing over i gives C(x, s₂) ≤ C(x, s₁).",
+          "<strong>Step 4 (Degeneracy):</strong> Consequently, min{C(x, s₁), C(x, s₂)} = C(x, s₂) identically for all x. Maximizing this minimum collapses to single-scenario MCLP on s₂ alone. ∎",
+          "<strong>Corollary (Breaking Degeneracy):</strong> Under <em>Minimax Regret</em>, R(x, s) = C_s* − C(x, s). Because C_{s₁}* ≥ C_{s₂}*, subtracting C(x, s) from two different ideals destroys monotonicity (a hub vector optimal for s₂ can have R(x, s₂) = 0 while suffering R(x, s₁) > 0). Moreover, using scenario-dependent flood-exposed weights w_{i,s} makes the demand landscape genuinely change across scenarios."
+        ]
+      },
+      {
+        title: "Theorem 2: Exact Continuous Relaxation of Coverage Variables y_{i,s}",
+        statement: "In Deterministic, Expected-Coverage, Maximin, and Minimax-Regret MCLP with non-negative weights w_{i,s} ≥ 0, relaxing the binary constraints y_{i,s} ∈ {0, 1} to continuous bounds 0 ≤ y_{i,s} ≤ 1 yields the exact same optimal objective value and admits an optimal solution with y_{i,s}* ∈ {0, 1}.",
+        steps: [
+          "<strong>Step 1 (Fix integer x):</strong> Let x* ∈ {0, 1}^{|J_S|} be any feasible binary hub vector. For each barangay i ∈ I and scenario s ∈ S, define S_{i,s} = ∑_{j ∈ N_i(s)} x_j*. Because x_j* ∈ {0, 1}, the sum S_{i,s} is a non-negative integer (either S_{i,s} = 0 or S_{i,s} ≥ 1).",
+          "<strong>Step 2 (Upper bound on y_{i,s}):</strong> The linking constraint y_{i,s} ≤ S_{i,s} combined with 0 ≤ y_{i,s} ≤ 1 forces y_{i,s} ≤ min(1, S_{i,s}). If S_{i,s} = 0, then y_{i,s} = 0 is forced. If S_{i,s} ≥ 1, then min(1, S_{i,s}) = 1, so y_{i,s} can be set all the way to 1.",
+          "<strong>Step 3 (Monotonicity of objective):</strong> In every one of the four MCLP formulations (Maximizing coverage / worst-case floor z, or Minimizing regret r ≥ C_s* − ∑ w_{i,s} y_{i,s}), increasing y_{i,s} can only improve or maintain the objective since w_{i,s} ≥ 0. Therefore setting y_{i,s}* = min(1, S_{i,s}) ∈ {0, 1} is always optimal. ∎",
+          "<strong>Computational Impact:</strong> For Bulacan (569 barangays, 35 hubs, 3 scenarios), this cuts binary variables from 1,742 down to just <strong>35</strong>, explaining why HiGHS proves global optimality in milliseconds."
+        ]
+      },
+      {
+        title: "Theorem 3: Submodularity & the Nemhauser-Wolsey-Fisher (1 − 1/e) Greedy Bound",
+        statement: "For Expected-Coverage MCLP (and single-scenario MCLP), the set function f(A) = ∑_{s ∈ S} π_s ∑_{i ∈ I} w_{i,s} · 1[A ∩ N_i(s) ≠ ∅] on A ⊆ J_S is monotone and submodular. By Nemhauser, Wolsey, and Fisher (1978), the myopic greedy algorithm achieves f(A_greedy) ≥ (1 − 1/e) f(A*) ≈ 0.6321 f(A*). Conversely, Minimax Regret is NOT monotone submodular.",
+        steps: [
+          "<strong>Step 1 (Monotonicity):</strong> If A ⊆ B ⊆ J_S, then A ∩ N_i(s) ≠ ∅ implies B ∩ N_i(s) ≠ ∅. Since π_s ≥ 0 and w_{i,s} ≥ 0, f(A) ≤ f(B).",
+          "<strong>Step 2 (Diminishing marginal returns / Submodularity):</strong> Let A ⊆ B and j ∈ J_S \\ B. Consider any single indicator term g_{i,s}(X) = 1[X ∩ N_i(s) ≠ ∅]. Its marginal gain when adding j is Δ_j g_{i,s}(X) = 1 if j ∈ N_i(s) and X ∩ N_i(s) = ∅, and 0 otherwise. Since A ⊆ B, whenever B has not yet covered (i, s), A has not covered it either; thus Δ_j g_{i,s}(A) ≥ Δ_j g_{i,s}(B). Because non-negative linear combinations of submodular functions remain submodular, f(A ∪ {j}) − f(A) ≥ f(B ∪ {j}) − f(B).",
+          "<strong>Step 3 (Greedy bound):</strong> By the classic theorem of Nemhauser, Wolsey, and Fisher (1978) for maximizing a non-negative monotone submodular function subject to a cardinality constraint |A| ≤ p, the greedy solution satisfies f(A_greedy) ≥ (1 − (1 − 1/p)^p) f(A*) > (1 − 1/e) f(A*) ≈ 63.2% of exact optimality. ∎",
+          "<strong>Why Exact MILP Still Matters (SOP #3b):</strong> First, 63.2% leaves up to a 36.8% worst-case gap (see Tab 5's 22.7% counterexample). Second, the pointwise minimum of submodular functions (Maximin / Minimax Regret) is <em>not</em> submodular, so Greedy loses its (1 − 1/e) guarantee entirely under Robust MCLP, making exact MILP solving via HiGHS theoretically justified."
+        ]
+      }
+    ];
+    const proofsEl = document.getElementById("proofsContainer");
+    proofsEl.innerHTML = PROOFS.map((p, idx) => `
+      <div class="proof-card border border-[var(--border)] rounded-md bg-[var(--sidebar)] overflow-hidden ${idx === 0 ? 'open' : ''}">
+        <button class="proof-toggle w-full text-left px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+          <span class="text-sm font-bold text-[var(--foreground)]">${p.title}</span>
+          <span class="proof-chev text-xs text-[var(--muted-foreground)] transition-transform">&#9662;</span>
+        </button>
+        <div class="proof-body px-4 pb-4 pt-2 border-t border-[var(--border)] bg-[var(--card)] space-y-2.5 text-xs leading-relaxed">
+          <div class="p-2.5 rounded bg-[var(--sidebar)] border border-[var(--border)] math-block text-[var(--foreground)]"><strong>Statement:</strong> ${p.statement}</div>
+          <div class="space-y-1.5 text-[var(--muted-foreground)]">${p.steps.map((st) => `<div>${st}</div>`).join("")}</div>
+        </div>
+      </div>
+    `).join("");
+    proofsEl.querySelectorAll(".proof-toggle").forEach((btn) => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
+
+    const WB_PLANS = [
+      { id: "p5",  name: "Plan A (Optimal for 5-Yr Only)",  c5: 110, c25: 90 },
+      { id: "p25", name: "Plan B (Optimal for 25-Yr Only)", c5: 75,  c25: 150 },
+      { id: "rob", name: "Plan C (Minimax Regret Hedge)",   c5: 100, c25: 138 }
+    ];
+    const WB_IDEAL_5 = 110, WB_IDEAL_25 = 150;
+    const wbPi = document.getElementById("wbPi");
+    function updateWorkbench() {
+      const pi25 = Number(wbPi.value), pi5 = Number((1 - pi25).toFixed(2));
+      document.getElementById("wbPiVal").innerHTML = `&pi;<sub>5</sub>=${pi5.toFixed(2)}, &pi;<sub>25</sub>=${pi25.toFixed(2)}`;
+      const evaluated = WB_PLANS.map((pl) => {
+        const r5 = WB_IDEAL_5 - pl.c5, r25 = WB_IDEAL_25 - pl.c25;
+        return { ...pl, r5, r25, maxR: Math.max(r5, r25), expC: pi5 * pl.c5 + pi25 * pl.c25 };
+      });
+      const bestExp = evaluated.reduce((a, b) => (b.expC > a.expC ? b : a));
+      const bestReg = evaluated.reduce((a, b) => (b.maxR < a.maxR ? b : a));
+      document.getElementById("wbTableBody").innerHTML = evaluated.map((row) => `
+        <tr class="${row.id === bestExp.id ? 'bg-[var(--card)] font-semibold' : ''}">
+          <td class="px-2 py-1.5">${row.name}</td>
+          <td class="px-2 py-1.5 text-right font-mono">${row.c5} <span class="text-[var(--muted-foreground)]">(r=${row.r5})</span></td>
+          <td class="px-2 py-1.5 text-right font-mono">${row.c25} <span class="text-[var(--muted-foreground)]">(r=${row.r25})</span></td>
+          <td class="px-2 py-1.5 text-right font-mono" style="color:${row.id === bestReg.id ? 'var(--success)' : 'inherit'}">${row.maxR}</td>
+          <td class="px-2 py-1.5 text-right font-mono" style="color:${row.id === bestExp.id ? 'var(--chart-1)' : 'inherit'}">${row.expC.toFixed(1)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("wbSummary").innerHTML = `
+        <div><strong>Expected-Coverage Winner:</strong> ${bestExp.name} (E[C] = <strong>${bestExp.expC.toFixed(1)}</strong>)</div>
+        <div><strong>Minimax-Regret Winner:</strong> ${bestReg.name} (Max Regret = <strong>${bestReg.maxR}</strong>, vs. 35 and 60 for deterministic plans)</div>
+        <div class="text-[var(--muted-foreground)] mt-1">Crossover check: Plan C beats Plan A in expected coverage once &pi;<sub>25</sub> &gt; 10 / 58 &approx; <strong>0.172</strong>, and beats Plan B whenever &pi;<sub>25</sub> &lt; 25 / 37 &approx; <strong>0.676</strong>.</div>
+      `;
+    }
+    wbPi.addEventListener("input", updateWorkbench);
+    updateWorkbench();
+  </script>
+</body>
+</html>

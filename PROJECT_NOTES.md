@@ -1,6 +1,6 @@
 # Agap - Thesis Master Notes (Thesis I & II)
 
-*Living project log and single source of truth. Created: 29 Nov 2026. Last updated: 29 Nov 2026.*
+*Living project log and single source of truth. Created: 29 Nov 2026. Last updated: 30 Nov 2026.*
 
 ---
 
@@ -113,6 +113,7 @@ During monsoon and typhoon flooding in Bulacan, flooded roads cut off or delay r
 | 29 Nov 2026 | Aligned Statement of the Problem (`docs/chapter1_sop.md`) with Prof. Camara's BS Math CS SOP guide. | Structured as General Problem + 4 Specific Problems progressing from formal graph/MILP modeling -> predictive/algorithmic integration -> empirical benchmarking (incl. exact MILP vs. greedy optimality gap & runtime, ML vs. PAGASA baseline) -> sensitivity trade-offs & PWA runtime/usability. Zero extra code bloat since HiGHS + greedy + baselines are already built. |
 | 29 Nov 2026 | Conducted 4-hole adversarial review and patched SOP directly in Google Doc (`SOP` tab `t.lfxg93n8x4p5`) and local `.docx`/`.md`. | Fixed: (1) added **minimax-regret** alongside worst-case coverage + deterministic MCLP baseline so nested NOAH maps do not collapse multi-scenario robustness; (2) changed demand weights to **flood-exposed barangay population** so dry upland SJDM does not absorb scarce flood trucks; (3) added **river-discharge** features (GloFAS) + **event-block cross-validation**; (4) logged GIS Phase 2 guardrails (GADM/WorldPop barangay fallback + minimum flooded length rule on primary highways to prevent false cuts at unmapped creek bridges). |
 | 30 Nov 2026 | Initialized Git repo in `agap/` with `.gitignore`, `README.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, and `.cursor/rules/agap.mdc`. | Gives all 4 Group 5 members and their AI agents one live source of truth via GitHub instead of stale manual handoff docs. |
+| 30 Nov 2026 | Exported standalone Plain-English and Technical Mathematics interactive HTML guides to `docs/guides/` (with `docs/index.html` redirect) for GitHub Pages. | Gives groupmates and readers a single shareable web link (`https://seanxxotick.github.io/agap-thesis/guides/`) that runs in any browser with zero local setup. |
 
 ---
 
