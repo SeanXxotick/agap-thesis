@@ -3,7 +3,7 @@
 **Working Title:**  
 **Agap: A Web-Based Decision Support System for Flood-Scenario Pre-Positioning and Routing of Rescue Vehicles in Bulacan Province Using Rainfall-Driven Flood Scenario Prediction and Robust Maximal Covering Location Optimization**
 
-**Course:** MAT 399c Thesis I (BSM CS 3A-G1, Group 5)  
+**Course:** MAT 399c Thesis I (BSM-CS 3A, Group 5)  
 **Instructor:** Evelyn R. Camara, Ph.D.  
 **Last Updated:** 29 Nov 2026 (synced word-for-word with Google Doc `SOP` tab `t.lfxg93n8x4p5`)
 

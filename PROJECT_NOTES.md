@@ -6,7 +6,9 @@
 
 ## 1. Course, Team & Constraints
 
-- **Course:** MAT 399c Thesis I (continuing into Thesis II), Bulacan State University (BulSU Main, Malolos), BS Mathematics with Specialization in Computer Science (BSM CS 3A-G1)
+- **Course:** MAT 399c Thesis I (continuing into Thesis II), Bulacan State University (BulSU Main, Malolos), BS Mathematics with Specialization in Computer Science (BSM-CS 3A)
+- **GitHub Repository:** `https://github.com/SeanXxotick/agap-thesis`
+- **Partner Office:** Bulacan PDRRMO (Head: Manuel M. Lukban Jr., Capitol Compound, Malolos)
 - **Thesis Instructor:** Evelyn R. Camara, Ph.D.
 - **Thesis Adviser:** Not yet assigned (strong BS Math CS fits from library scan: Dr. Valentine Blez L. Lampayan, Arcel F. Galvez, Aarhus M. Dela Cruz)
 - **Group 5 Members:**
