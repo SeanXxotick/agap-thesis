@@ -292,14 +292,14 @@
               <div class="space-y-2 text-xs tabular-nums">
                 <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)]">
                   <div class="flex justify-between font-semibold"><span>If 5-Year Flood Happens:</span><span id="score5Cov" class="font-mono"></span></div>
-                  <div class="flex justify-between text-[var(--muted-foreground)] mt-1"><span>Best possible with 2 trucks: 210k</span><span id="score5Reg" class="font-mono font-semibold"></span></div>
+                  <div class="flex justify-between text-[var(--muted-foreground)] mt-1"><span>Clairvoyant ideal (J_dry): 240k</span><span id="score5Reg" class="font-mono font-semibold"></span></div>
                 </div>
                 <div class="p-2.5 rounded bg-[var(--card)] border border-[var(--border)]">
                   <div class="flex justify-between font-semibold"><span>If 25-Year Flood Happens:</span><span id="score25Cov" class="font-mono"></span></div>
-                  <div class="flex justify-between text-[var(--muted-foreground)] mt-1"><span>Best possible with 2 trucks: 310k</span><span id="score25Reg" class="font-mono font-semibold"></span></div>
+                  <div class="flex justify-between text-[var(--muted-foreground)] mt-1"><span>Clairvoyant ideal (J_dry): 350k (West 140k boat-only)</span><span id="score25Reg" class="font-mono font-semibold"></span></div>
                 </div>
                 <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--card)] flex items-center justify-between">
-                  <span class="font-bold text-[var(--foreground)]">Maximum Regret (Lower = Safer):</span>
+                  <span class="font-bold text-[var(--foreground)]">Max Relative Regret (Lower = Safer):</span>
                   <span id="scoreMaxReg" class="font-mono text-sm font-bold"></span>
                 </div>
               </div>
@@ -307,8 +307,8 @@
             </div>
 
             <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-3 text-xs text-[var(--muted-foreground)] space-y-1.5">
-              <div><strong class="text-[var(--foreground)]">What is "Regret"?</strong> It is the gap between <em>what you covered</em> and <em>the best you could have covered if you had a crystal ball</em>. Minimizing your maximum regret avoids making a gamble that flops if the storm is milder or harsher than expected.</div>
-              <div><strong class="text-[var(--foreground)]">Why Exact Solver (HiGHS) beats Greedy:</strong> A greedy shortcut picks the single biggest spot first, then the next biggest. HiGHS checks whole combinations together so two trucks don't waste overlap on the same highway.</div>
+              <div><strong class="text-[var(--foreground)]">What is "Relative Regret"?</strong> It is the percentage gap between <em>what you covered</em> and <em>the best you could have covered with a crystal ball (over all hubs dry in that scenario)</em>. Normalizing to percentages puts 5-year and 25-year floods on an equal footing.</div>
+              <div><strong class="text-[var(--foreground)]">Why Exact Solver (HiGHS) beats Greedy:</strong> A greedy shortcut picks the single biggest spot first, then the next biggest. HiGHS checks whole combinations together using a 2-step lexicographic solve so trucks avoid overlap and never trade away worst-case regret.</div>
             </div>
           </div>
         </div>
@@ -382,8 +382,8 @@
               <tr><td class="px-3 py-2 font-medium">Flood Hazard Maps (5/25/100-yr)</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Project NOAH (Bulacan.zip, open)</td><td class="px-3 py-2">Shows which roads flood and which residents are exposed</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Already open online</td></tr>
               <tr><td class="px-3 py-2 font-medium">Bulacan Road Network</td><td class="px-3 py-2 text-[var(--muted-foreground)]">OpenStreetMap (open)</td><td class="px-3 py-2">Drive times, bridges/NLEX, and passable detours</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Already open online</td></tr>
               <tr><td class="px-3 py-2 font-medium">Barangay Population (~569)</td><td class="px-3 py-2 text-[var(--muted-foreground)]">PSA Census + GADM/WorldPop (open)</td><td class="px-3 py-2">Counts how many residents live inside flooded zones</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Already open online</td></tr>
-              <tr><td class="px-3 py-2 font-medium">Rainfall &amp; River Discharge</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Open-Meteo ERA5 + GloFAS + PAGASA</td><td class="px-3 py-2">Weather inputs for the flood-tier predictor</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Free API, no key needed</td></tr>
-              <tr><td class="px-3 py-2 font-medium">Past Bulacan Flood Days</td><td class="px-3 py-2 text-[var(--muted-foreground)]">NDRRMC sitreps, PDRRMO/news lists</td><td class="px-3 py-2">Answer key to train and test the ML model</td><td class="px-3 py-2 text-[var(--muted-foreground)]">PAGASA rule baseline works</td></tr>
+              <tr><td class="px-3 py-2 font-medium">Rainfall &amp; River Discharge</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Open-Meteo ERA5 (hindcast) + GloFAS + Historical Forecast (2022-2026)</td><td class="px-3 py-2">Weather inputs for hindcast/perfect-prognosis training plus out-of-time forecast &amp; +/-20% error sensitivity checks</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Free API, no key needed</td></tr>
+              <tr><td class="px-3 py-2 font-medium">Past Bulacan Flood Days</td><td class="px-3 py-2 text-[var(--muted-foreground)]">NDRRMC / Bulacan PDRRMO observed flood sitreps</td><td class="px-3 py-2">Physical flood-tier rubric (0 flooded LGUs = Normal; 1-5 lowland LGUs = 5-yr; &ge;6 LGUs or &gt;0.5m / impassable highways = 25-yr; excludes precautionary class suspensions)</td><td class="px-3 py-2 text-[var(--muted-foreground)]">24h PAGASA Advisory baseline works</td></tr>
               <tr><td class="px-3 py-2 font-medium">Vehicle Count &amp; Bases</td><td class="px-3 py-2 font-semibold">Bulacan PDRRMO (Malolos)</td><td class="px-3 py-2">Sets realistic truck count (p) and current HQ baseline</td><td class="px-3 py-2 text-[var(--muted-foreground)]">Test p = 3, 5, 8, 10 sweep</td></tr>
             </tbody>
           </table>
@@ -400,7 +400,7 @@
           </div>
           <div class="bg-[var(--sidebar)] border border-[var(--border)] rounded-md p-3.5 text-xs space-y-1">
             <div class="font-bold text-[var(--foreground)]">Phase 3 (Thesis II Polish)</div>
-            <div class="text-[var(--muted-foreground)]">Run final benchmark tables (ML vs. PAGASA, Exact vs. Greedy vs. Malolos HQ), test offline PWA mode, and evaluate usability with planners.</div>
+            <div class="text-[var(--muted-foreground)]">Run final benchmark tables (ML vs. 24h PAGASA Advisory, Exact vs. Greedy vs. Deterministic vs. Malolos HQ), profile HiGHS-WASM latency, and complete SOP #4 sensitivity trade-offs (formal planner usability testing is out of scope).</div>
           </div>
         </div>
       </div>
@@ -506,18 +506,40 @@
       if (p2 >= p1 && p2 >= p0) top = "Likely: 25-Yr Severe Flood";
       else if (p1 >= p0) top = "Likely: 5-Yr Moderate Flood";
       document.getElementById("mlTopBadge").textContent = top;
-      const activeList = [];
-      if (p0 >= 15) activeList.push("Dry");
-      if (p1 >= 15) activeList.push("5-Yr");
-      if (p2 >= 15) activeList.push("25-Yr");
-      const pagasa = r >= 180 ? "Red Warning (25-Yr)" : r >= 100 ? "Orange Warning (5-Yr/25-Yr)" : r >= 45 ? "Yellow Warning (5-Yr)" : "No Rainfall Warning (Dry)";
+      // Alpha-reliable uncertainty set (alpha = 0.85, Daskin, Hesse, & ReVelle, 1997)
+      const ALPHA = 0.85;
+      const items = [
+        { key: "Dry", p: e0 / sum, sev: 1 },
+        { key: "5-Yr", p: e1 / sum, sev: 2 },
+        { key: "25-Yr", p: e2 / sum, sev: 3 }
+      ].sort((a, b) => (Math.abs(b.p - a.p) > 1e-12 ? b.p - a.p : b.sev - a.sev));
+      const rawAlpha = [];
+      let cum = 0;
+      for (const it of items) {
+        rawAlpha.push(it.key);
+        cum += it.p;
+        if (cum >= ALPHA - 1e-12) break;
+      }
+      const floodActive = rawAlpha.filter((k) => k !== "Dry");
+      // 24-Hour Cumulative Rainfall Baseline calibrated to PAGASA Weather Advisory (50/100/200 mm)
+      const pagasa = r >= 200
+        ? "Red 24h Advisory (>200 mm -> 25-Yr)"
+        : r >= 100
+        ? "Orange 24h Advisory (100-200 mm -> 5-Yr)"
+        : r >= 50
+        ? "Yellow 24h Advisory (50-100 mm -> 5-Yr)"
+        : "No 24h Advisory (<50 mm -> Dry)";
       document.getElementById("mlExplainBox").innerHTML = `
-        <div><strong>Simple PAGASA Rule says:</strong> ${pagasa}</div>
-        <div><strong>Scenarios passed into Agap Optimizer:</strong> <span class="font-mono">${activeList.join(" + ")}</span></div>
+        <div><strong>24h PAGASA Advisory Baseline (50/100/200 mm):</strong> ${pagasa}</div>
+        <div><strong>Alpha-Reliable Flood Set (&alpha; = 0.85):</strong> <span class="font-mono">${
+          floodActive.length === 0 ? "Standby at Malolos HQ (Dry >= 85%)" : floodActive.join(" + ")
+        }</span></div>
         <div class="text-[var(--muted-foreground)]">${
-          activeList.length > 1
-            ? "Because more than one flood level has >=15% probability, Agap tells the optimizer to hedge across BOTH scenarios instead of gambling on a single guess."
-            : "One scenario clearly dominates the forecast, so Agap focuses staging tightly on that flood footprint."
+          floodActive.length === 0
+            ? "Combined flood risk is <= 15% (1 - alpha), so Agap recommends remaining at Normal / HQ Operations rather than mixing dry-day population into flood pre-positioning."
+            : floodActive.length > 1
+            ? "Multiple flood scenarios are needed to reach 85% cumulative probability, so Agap hedges across BOTH flood tiers using Relative Minimax Regret."
+            : "Combined flood risk exceeds 15% and one flood tier dominates the alpha-reliable set, so Agap pre-positions strictly for flood-exposed demand."
         }</div>
       `;
     }
@@ -535,20 +557,20 @@
     updateMlDemo();
 
     const TOY_HUBS = [
-      { id: "malolos", name: "Malolos HQ", sub: "West-Central", x: 145, y: 155, cov5: ["west", "central"], cov25: ["central"] },
-      { id: "guiguinto", name: "Guiguinto / NLEX", sub: "Elevated Hub", x: 245, y: 150, cov5: ["central", "south"], cov25: ["central", "south", "north"] },
-      { id: "bocaue", name: "Bocaue / Marilao", sub: "South Corridor", x: 295, y: 230, cov5: ["south"], cov25: ["south"] },
-      { id: "baliwag", name: "Baliwag / Bustos", sub: "North Corridor", x: 265, y: 65, cov5: ["north", "central"], cov25: ["north"] },
-      { id: "sjdm", name: "SJDM Upland", sub: "High Ground (Dry)", x: 425, y: 205, cov5: ["upland"], cov25: ["upland"] }
+      { id: "malolos", name: "Malolos HQ", sub: "West-Central (Dry)", x: 145, y: 155, cov5: ["west", "central"], cov25: ["central"], dry25: true },
+      { id: "guiguinto", name: "Guiguinto / NLEX", sub: "Elevated Hub (Dry)", x: 245, y: 150, cov5: ["central", "north"], cov25: ["central", "south"], dry25: true },
+      { id: "bocaue", name: "Bocaue Lowland", sub: "Floods in 25-Yr!", x: 295, y: 230, cov5: ["south"], cov25: [], dry25: false },
+      { id: "baliwag", name: "Baliwag / Bustos", sub: "North Corridor (Dry)", x: 265, y: 65, cov5: ["north"], cov25: ["north"], dry25: true },
+      { id: "sjdm", name: "SJDM Upland", sub: "High Ground (Dry)", x: 425, y: 205, cov5: ["upland"], cov25: ["upland"], dry25: true }
     ];
     const TOY_DEMAND = {
-      west:    { label: "Hagonoy / Calumpit", x: 65,  y: 165, exp5: 90,  exp25: 0 },
-      central: { label: "Malolos / Plaridel", x: 175, y: 110, exp5: 60,  exp25: 110 },
-      south:   { label: "Meycauayan / Bocaue",x: 245, y: 268, exp5: 60,  exp25: 130 },
-      north:   { label: "Baliwag / S. Miguel",x: 345, y: 55,  exp5: 35,  exp25: 70 },
-      upland:  { label: "SJDM (Dry Upland)",  x: 425, y: 268, exp5: 0,   exp25: 0 }
+      west:    { label: "Hagonoy / Calumpit (Boat in 25yr)", x: 88,  y: 198, exp5: 100, exp25: 140, isolated25: true },
+      central: { label: "Malolos / Plaridel",                x: 175, y: 108, exp5: 60,  exp25: 110, isolated25: false },
+      south:   { label: "Meycauayan / Bocaue",               x: 245, y: 274, exp5: 80,  exp25: 140, isolated25: false },
+      north:   { label: "Baliwag / S. Miguel",               x: 345, y: 55,  exp5: 50,  exp25: 100, isolated25: false },
+      upland:  { label: "SJDM (Dry Upland)",                 x: 425, y: 274, exp5: 0,   exp25: 0,   isolated25: false }
     };
-    const IDEAL_5 = 210, IDEAL_25 = 310;
+    const IDEAL_5 = 240, IDEAL_25 = 350;
     let selectedToyHubs = ["malolos", "guiguinto"];
     function evalToy(hubIds) {
       const c5 = new Set(), c25 = new Set();
@@ -556,37 +578,40 @@
         const h = TOY_HUBS.find((x) => x.id === id);
         if (!h) return;
         h.cov5.forEach((z) => c5.add(z));
-        h.cov25.forEach((z) => c25.add(z));
+        if (h.dry25) h.cov25.forEach((z) => c25.add(z));
       });
       let sum5 = 0, sum25 = 0;
       c5.forEach((z) => (sum5 += TOY_DEMAND[z].exp5));
-      c25.forEach((z) => (sum25 += TOY_DEMAND[z].exp25));
+      c25.forEach((z) => { if (!TOY_DEMAND[z].isolated25) sum25 += TOY_DEMAND[z].exp25; });
       const reg5 = Math.max(0, IDEAL_5 - sum5), reg25 = Math.max(0, IDEAL_25 - sum25);
-      return { sum5, sum25, reg5, reg25, maxReg: Math.max(reg5, reg25), c5, c25 };
+      const rel5 = Number(((reg5 / IDEAL_5) * 100).toFixed(1));
+      const rel25 = Number(((reg25 / IDEAL_25) * 100).toFixed(1));
+      return { sum5, sum25, reg5, reg25, rel5, rel25, maxRelReg: Math.max(rel5, rel25), c5, c25 };
     }
     function renderToyMap() {
       const svg = document.getElementById("bulacanToySvg");
       const res = evalToy(selectedToyHubs);
       document.getElementById("selectedHubsReadout").textContent = selectedToyHubs.map((id) => TOY_HUBS.find((h) => h.id === id)?.name).join(" + ") || "None";
       document.getElementById("score5Cov").textContent = `${res.sum5}k exposed`;
-      document.getElementById("score5Reg").textContent = `Regret: ${res.reg5}k`;
-      document.getElementById("score25Cov").textContent = `${res.sum25}k exposed`;
-      document.getElementById("score25Reg").textContent = `Regret: ${res.reg25}k`;
-      document.getElementById("scoreMaxReg").textContent = `${res.maxReg}k`;
-      document.getElementById("scoreMaxReg").style.color = res.maxReg === 0 ? "var(--success)" : res.maxReg <= 60 ? "var(--warning)" : "var(--error)";
+      document.getElementById("score5Reg").textContent = `Rel. Regret: ${res.rel5}% (${res.reg5}k)`;
+      document.getElementById("score25Cov").textContent = `${res.sum25}k land-reachable`;
+      document.getElementById("score25Reg").textContent = `Rel. Regret: ${res.rel25}% (${res.reg25}k)`;
+      document.getElementById("scoreMaxReg").textContent = `${res.maxRelReg.toFixed(1)}%`;
+      document.getElementById("scoreMaxReg").style.color = res.maxRelReg <= 29 ? "var(--success)" : res.maxRelReg <= 55 ? "var(--warning)" : "var(--error)";
       let diag = "";
+      const sortedKey = [...selectedToyHubs].sort().join("+");
       if (selectedToyHubs.includes("sjdm")) {
         diag = "<strong>Dry Upland Trap:</strong> Parking a flood truck in SJDM covers 0 flood-exposed residents during lowland floods! Weighting by <em>flood-exposed demand</em> (not raw population) fixes this.";
       } else if (selectedToyHubs.length === 1 && selectedToyHubs[0] === "malolos") {
-        diag = "<strong>Centralized HQ Baseline:</strong> Keeping trucks only at Malolos HQ leaves South and North flood corridors uncovered, creating huge regret (200k) in a 25-year flood.";
-      } else if (res.maxReg === 0) {
-        diag = "<strong>Agap Minimax Regret Sweet Spot!</strong> Pairing <em>Malolos</em> (reaches coastal West in 5-yr floods) with elevated <em>Guiguinto / NLEX</em> (bridges South, Central, and North in 25-yr floods) achieves <strong>0 regret in BOTH scenarios!</strong>";
-      } else if (res.reg5 === 0) {
-        diag = "<strong>Great in 5-Yr, risky in 25-Yr:</strong> You cover the maximum in a 5-year flood, but lose coverage if the storm escalates to a 25-year flood.";
-      } else if (res.reg25 === 0) {
-        diag = "<strong>Great in 25-Yr, risky in 5-Yr:</strong> You prepare well for a 25-year flood, but miss coastal West towns (Hagonoy/Calumpit) that WERE reachable if the storm turns out moderate.";
+        diag = "<strong>Centralized HQ Baseline:</strong> Keeping trucks only at Malolos HQ leaves South and North flood corridors uncovered, creating 68.6% relative regret (240k missed) in a 25-year flood.";
+      } else if (sortedKey === "guiguinto+malolos") {
+        diag = "<strong>Agap Relative Minimax Regret Optimal (28.6% Max Regret)!</strong> Pairing <em>Malolos HQ</em> (reaches coastal West in 5-yr floods) with elevated <em>Guiguinto / NLEX</em> (stays dry in 25-yr and bridges Central + South) achieves the lowest worst-case relative regret (12.5% in 5-yr, 28.6% in 25-yr) - strictly beating both single-scenario gambles (54.2% and 68.6%). Note: Hagonoy/Calumpit (140k exposed) is road-isolated in 25-yr and flagged for boat rescue.";
+      } else if (sortedKey === "bocaue+malolos") {
+        diag = "<strong>Best for 5-Yr Only (0.0% in 5-Yr, 68.6% in 25-Yr!):</strong> Covers all 240k in a 5-year flood, but staging at Bocaue Lowland gets inundated if the storm escalates to 25-year (dropping to 110k covered) - illustrating why Deterministic Model D over J_dry(5yr) carries hub-inundation risk!";
+      } else if (sortedKey === "baliwag+guiguinto") {
+        diag = "<strong>Best for 25-Yr Only (0.0% in 25-Yr, 54.2% in 5-Yr!):</strong> Covers all 350k land-reachable exposed residents in a 25-year flood, but abandons coastal West (Hagonoy/Calumpit, 100k) that WERE reachable by road if the storm stays at 5-year.";
       } else {
-        diag = "<strong>Custom Placement:</strong> Compare your Max Regret above against the <em>Agap Minimax Regret</em> button to see how shifting one truck onto the elevated NLEX hub closes the gap.";
+        diag = "<strong>Custom Placement:</strong> Compare your Max Relative Regret above against <em>Agap Minimax Regret</em> (28.6%) to see how pairing dry elevated NLEX access with Malolos HQ balances both flood tiers.";
       }
       document.getElementById("optDiagnosis").innerHTML = diag;
       let html = `
@@ -601,15 +626,15 @@
         <text x="275" y="192" font-size="9" fill="var(--muted-foreground)">Elevated NLEX</text>
       `;
       Object.entries(TOY_DEMAND).forEach(([k, d]) => {
-        const coveredBoth = res.c5.has(k) && (res.c25.has(k) || d.exp25 === 0);
-        const dotColor = d.exp5 === 0 && d.exp25 === 0 ? "var(--muted-foreground)" : coveredBoth ? "var(--success)" : "var(--warning)";
+        const coveredBoth = res.c5.has(k) && (res.c25.has(k) || d.isolated25);
+        const dotColor = d.exp5 === 0 && d.exp25 === 0 ? "var(--muted-foreground)" : d.isolated25 ? "var(--error)" : coveredBoth ? "var(--success)" : "var(--warning)";
         html += `<circle cx="${d.x}" cy="${d.y}" r="5" fill="${dotColor}" /><text x="${d.x}" y="${d.y + 15}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">${d.label}</text>`;
       });
       TOY_HUBS.forEach((h) => {
         const active = selectedToyHubs.includes(h.id);
         const bg = active ? "var(--primary)" : "var(--sidebar)";
         const fg = active ? "var(--primary-foreground)" : "var(--foreground)";
-        const stroke = active ? "var(--primary)" : "var(--border)";
+        const stroke = active ? "var(--primary)" : !h.dry25 ? "var(--error)" : "var(--border)";
         html += `<g class="toy-hub" data-hub="${h.id}" style="cursor:pointer;"><rect x="${h.x - 54}" y="${h.y - 22}" width="108" height="36" rx="6" fill="${bg}" stroke="${stroke}" stroke-width="${active ? 2 : 1.2}"/><text x="${h.x}" y="${h.y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${fg}">${active ? "[TRUCK] " : ""}${h.name}</text><text x="${h.x}" y="${h.y + 7}" text-anchor="middle" font-size="9" fill="${fg}" opacity="0.85">${h.sub}</text></g>`;
       });
       svg.innerHTML = html;
@@ -632,7 +657,7 @@
         if (k === "hq") selectedToyHubs = ["malolos"];
         if (k === "upland") selectedToyHubs = ["malolos", "sjdm"];
         if (k === "only5") selectedToyHubs = ["malolos", "bocaue"];
-        if (k === "only25") selectedToyHubs = ["baliwag", "bocaue"];
+        if (k === "only25") selectedToyHubs = ["guiguinto", "baliwag"];
         if (k === "robust") selectedToyHubs = ["malolos", "guiguinto"];
         renderToyMap();
       });
@@ -707,11 +732,11 @@
 
     const QA_ITEMS = [
       { q: "Wait - isn't this dangerous if your app sends trucks to the wrong place during a typhoon?", a: "Agap is strictly a pre-storm planning and advisory tool, not a live emergency dispatch system. Human PDRRMO dispatchers always make real-time dispatch calls; Agap simply suggests dry elevated waiting hubs and likely passable detours before roads flood." },
-      { q: "Why did you use Minimax Regret instead of just maximizing worst-case coverage (Maximin)?", a: "Project NOAH 5-, 25-, and 100-year flood maps are nested (every road flooded in 5-year is also flooded in 25-year). Plain Maximin always collapses to just the single worst scenario and ignores milder scenarios. Minimax Regret forces a real mathematical balance so we do not abandon coastal barangays that ARE reachable in a 5-year flood." },
-      { q: "Why weight barangays by flood-exposed population instead of total barangay population?", a: "If we used raw total population, the optimizer would park scarce flood-rescue trucks in dry upland cities like San Jose del Monte (651k residents) just to score easy points while low-lying towns like Calumpit, Malolos, and Marilao flood. Weighting by flood-exposed population puts trucks where flood victims actually are." },
-      { q: "What happens if historical Bulacan flood records are too small for Machine Learning?", a: "We deliberately benchmark our ML models (using event-block cross-validation so multi-day storms don't leak) directly against a simple PAGASA rainfall-warning threshold baseline. Even if ML only ties or modestly beats the simple rule, we report that honestly and our Robust MCLP + Flood-Aware Routing system remains the core contribution." },
+      { q: "Why did you use Relative Minimax Regret instead of plain Maximin?", a: "Two mathematical reasons: first, with fixed population weights on nested NOAH maps (5-yr subset of 25-yr), plain Maximin collapses to a single-scenario solve. Second, once we switch to flood-exposed population weights (which grow sharply from 5-yr to 25-yr to 100-yr), unnormalized Maximin binds on the mildest flood tier (5-yr) while unnormalized regret overweights 25-yr/100-yr. Relative Minimax Regret divides each scenario's regret by its clairvoyant ideal C_s* (and uses a 2-step lexicographic solve over flood-only scenarios via an alpha=0.85 reliable set), putting all flood severities on a fair percentage scale." },
+      { q: "Why weight barangays by flood-exposed population instead of total barangay population?", a: "If we used raw total population, the optimizer would park scarce flood-rescue trucks in dry upland cities like San Jose del Monte (651k residents) just to score easy points while low-lying towns like Calumpit, Malolos, and Marilao flood. Weighting by flood-exposed population (and keeping dry-weather Normal days in HQ Standby rather than mixing 3.7M raw population into flood MILP) puts trucks where flood victims actually are." },
+      { q: "What happens if historical Bulacan flood records are too small for Machine Learning?", a: "We deliberately benchmark our ML models (using event-block cross-validation so multi-day storms don't leak, and an objective physical flood-sitrep labeling rubric excluding precautionary class suspensions) directly against a 24-hour cumulative rainfall threshold baseline calibrated to PAGASA Weather Advisory categories (50/100/200 mm), plus an end-to-end decision check inside Robust MCLP. Even if ML only ties or modestly beats the simple rule, we report that honestly and our Robust MCLP + Flood-Aware Routing system remains the core contribution." },
       { q: "What if all roads into a coastal barangay like Hagonoy or Obando are completely flooded?", a: "Instead of pretending a truck can swim through deep water, Agap explicitly detects barangays with zero passable land paths and flags them as Road-Isolated (Water / Amphibious Rescue Needed) so PDRRMO knows exactly where to deploy boats." },
-      { q: "How did you decide which flooded roads are passable and which ones get blocked?", a: "We adapt the peer-reviewed vehicle depth-cutoff methodology of Green et al. (2017, NHESS) onto Project NOAH hazard classes: dry roads run at normal speed, elevated bridges/NLEX stay passable, NOAH Low (<0.5m) slows high-clearance trucks and blocks standard ambulances, and NOAH Medium/High (>0.5m) blocks all land vehicles." },
+      { q: "How did you decide which flooded roads are passable and which ones get blocked?", a: "We apply a local Project NOAH discretization of the vehicle depth-cutoff principles of Green et al. (2017, NHESS): dry roads and elevated bridges/NLEX run at normal speed, NOAH Low (<0.5m) slows high-clearance trucks (55% speed proxy, subject to Phase 2 sensitivity checks) and blocks standard ambulances, and NOAH Medium/High (>0.5m) blocks all land vehicles." },
       { q: "Didn't BulSU already have disaster apps like Sagip (BSIT) or Calumpit shelters (CO-302)?", a: "We audited over 10,360 BulSU thesis titles. Prior BSIT apps like Sagip (2023) and Bulacan Rescue (2018) are incident-reporting or GPS tracking apps without mathematical optimization, while CO-302 (2025) sited static evacuation shelters in Calumpit. No BulSU thesis covers province-wide rescue vehicle pre-positioning under flood-disrupted road networks." },
       { q: "Why run the optimization inside the browser (HiGHS WebAssembly) as a PWA?", a: "Running the MILP solver directly inside a static Next.js PWA means zero backend server to crash during defense, sub-second solve times, and full offline functionality if internet or cell towers go down during a storm." }
     ];

@@ -1,0 +1,619 @@
+AGAP THESIS - INTERNAL PRE-PROPOSAL REVIEW (light-review)
+Date: 2026-11-30
+Repository: SeanXxotick/agap-thesis
+Course: MAT 399c Thesis I & II (BulSU BSM-CS 3A, Group 5)
+
+================================================================================
+1. REVIEW SCOPE, INSPECTED ARTIFACTS, AND READINESS VERDICT
+================================================================================
+
+Visible Scope & Boundary
+------------------------
+No full Chapters 1 to 3 manuscript prose exists in this repository yet
+(consistent with the open item in PROJECT_NOTES.md line 139). The live Google
+Doc referenced in AGENTS.md line 15 is not accessible from this workspace. This
+review therefore audits the complete thesis blueprint, formal mathematics,
+documentation, and Phase 1 software implementation currently committed in the
+repository:
+
+- SOP & Project Blueprint:
+  * docs/chapter1_sop.md
+  * docs/Agap_Statement_of_the_Problem.docx (verified word-for-word identical
+    to the General and 4 Specific Problems in docs/chapter1_sop.md)
+  * PROJECT_NOTES.md
+  * README.md
+- Technical & Plain-English Guides:
+  * docs/guides/agap_math_guide.html
+  * docs/guides/agap_plain_english_guide.html
+  * docs/guides/index.html
+- Literature & Partner Letter:
+  * references/anchor_literature.md
+  * references/bulsu_related_titles.md
+  * letters/pdrrmo-data-request.tex
+- Phase 1 Prototype Code & Data:
+  * agap-web/src/lib/robustMclp.ts
+  * agap-web/src/lib/mlPredictor.ts
+  * agap-web/src/lib/routing.ts
+  * agap-web/src/types/agap.ts
+  * agap-web/src/components/AgapDashboard.tsx
+  * agap-web/src/components/BulacanMap.tsx
+  * agap-web/public/sw.js
+  * agap-web/public/data/bulacan_prototype.json
+
+Readiness Judgment
+------------------
+1. Scientific / Technical Design: HOLD
+   Basis: Four blocking technical issues confirmed across the math specification
+   and Phase 1 solver (LR-001 to LR-004: scenario weight scale mismatch pulling
+   trucks back to dry upland under normal + yr5, non-lexicographic tie-breaker
+   eps = 1e-3, Deterministic baseline foresight leak / C_s* feasible-set
+   mismatch, and apples-to-oranges fabricated runtime benchmarking).
+
+2. Submission / Proposal Package: NOT_ASSESSABLE (incomplete manuscript)
+   Basis: The SOP is clean and ready for advisor review after small alignment
+   checks (LR-006, LR-007), but Chapters 1 to 3 prose, full reference
+   verification, and real Phase 2 data are not yet produced.
+
+
+================================================================================
+2. NEUTRAL RECONSTRUCTION & GENUINE STRENGTHS
+================================================================================
+
+Core Argument Reconstructed
+---------------------------
+Agap addresses pre-storm standby positioning and flood-aware advisory routing
+for rescue vehicles across Bulacan Province (24 LGUs, ~569 barangays) for a
+single operational partner (Bulacan PDRRMO). It replaces static centralized
+basing in Malolos with a three-stage framework inside an offline-capable
+Next.js PWA:
+  (1) Rainfall and upstream river-discharge features feed a probabilistic
+      3-tier flood classifier (Dry / 5-yr / 25-yr, plus manual 100-yr stress
+      test) benchmarked against a PAGASA warning rule under event-block
+      cross-validation.
+  (2) Active scenarios feed a Robust Maximal Covering Location Problem (Minimax
+      Regret, compared against Maximin, Expected Coverage, Deterministic,
+      Greedy, and Malolos HQ) weighted by flood-exposed population and solved
+      via HiGHS-WASM.
+  (3) Dijkstra routing on Project NOAH flood-modified OpenStreetMap graphs
+      generates passable detours and flags road-isolated barangays for
+      water/amphibious rescue.
+
+Real Strengths Worth Preserving
+-------------------------------
+1. Clean BS Math CS problem structure: The progression from SOP #1 (formal graph
+   + MILP) to SOP #2 (ML-OR-routing integration) to SOP #3 (empirical ML and OR
+   baselines) to SOP #4 (parametric sensitivity trade-offs) is logically tight
+   and well-scoped for an undergraduate thesis.
+2. Smart defensive engineering choices: Framing Agap strictly as pre-storm
+   advisory planning (not live dispatch), weighting by flood-exposed population
+   instead of raw population, flagging road-isolated barangays, and choosing a
+   static client-side HiGHS-WASM PWA eliminate major operational, mathematical,
+   and deployment failure modes.
+3. Strong local novelty audit: Auditing 10,360+ BulSU thesis titles
+   (references/bulsu_related_titles.md) cleanly separates Agap from prior campus
+   evacuation, shelter siting (CO-302), set-covering electrical cutoff (IE-152),
+   and incident-reporting (IT-0643, IT-0325) theses.
+4. Solid Theorem 1 and Theorem 2 concepts: Theorem 1 (nested-scenario maximin
+   degeneracy under scenario-invariant weights) and Theorem 2 (exact continuous
+   relaxation of y_{i,s}) are mathematically sound in principle and directly
+   relevant to oral defense (even though the code has not yet implemented
+   Theorem 2).
+
+
+================================================================================
+3. LOAD-BEARING CLAIMS VS. EVIDENCE MATRIX
+================================================================================
+
+[C1] Flood-exposed demand weights prevent scarce flood trucks from being pulled
+     to dry upland SJDM.
+     - Claim Locations: AGENTS.md:27; agap_plain_english_guide.html:711
+     - Inspected: robustMclp.ts:29-35; AgapDashboard.tsx:88-90;
+       bulacan_prototype.json
+     - Conditions: Active set S containing normal alongside yr5
+     - Assessment: CONTRADICTED (in code on borderline rainfall)
+     - Gap: getFloodExposedDemand returns raw total population (3.70M, including
+       SJDM) for normal vs. 578k for yr5, so normal dominates unnormalized
+       regret 6.4x (see LR-001).
+
+[C2] Model A solves exact lexicographic Minimax Regret with eps = 1e-3 breaking
+     equal-regret ties.
+     - Claim Locations: agap_math_guide.html:436-443
+     - Inspected: robustMclp.ts:283-325
+     - Conditions: Demand scaled in thousands (w_K in [0, 3701])
+     - Assessment: CONTRADICTED
+     - Gap: eps * E[C] is approx. 0.6 to 3.7 thousand (600 to 3,700 residents),
+       large enough to override true max regret differences (see LR-002).
+
+[C3] Deterministic MCLP baseline optimizes over J_dry(s*) and measures the Value
+     of Robustness.
+     - Claim Locations: agap_math_guide.html:469-477
+     - Inspected: robustMclp.ts:539-572, 643
+     - Conditions: Multi-scenario runs where J_S is a strict subset of J_dry(s*)
+     - Assessment: CONTRADICTED (in code)
+     - Gap: Code restricts both C_s* and deterministicHubIds to J_S, giving
+       Deterministic unfair dry-hub foresight (see LR-003).
+
+[C4] Theorem 2 reduces binary variables from 1,742 to 35 in Bulacan MILP,
+     enabling millisecond HiGHS solves.
+     - Claim Locations: agap_math_guide.html:510-538
+     - Inspected: robustMclp.ts:232, 308
+     - Conditions: LP generation in Phase 1 code
+     - Assessment: CONTRADICTED (in code; proof holds)
+     - Gap: robustMclp.ts declares all y_{i,s} variables as Binary,
+       contradicting Theorem 2 (see LR-005).
+
+[C5] Runtime benchmark compares Exact MILP vs. Greedy vs. Deterministic fairly.
+     - Claim Locations: chapter1_sop.md:26; AgapDashboard.tsx:778
+     - Inspected: robustMclp.ts:519-641, 757
+     - Conditions: Browser benchmark table
+     - Assessment: CONTRADICTED
+     - Gap: Deterministic runtime is hardcoded as solveTimeMs / 4, and
+       solveTimeMs bundles Dijkstra + 4 Stage-1 solves while greedyTimeMs does
+       not (see LR-004).
+
+[C6] ML classifier uses rainfall + GloFAS river discharge, evaluated under
+     event-block CV against official PAGASA warning rule.
+     - Claim Locations: chapter1_sop.md:36
+     - Inspected: mlPredictor.ts:85-99; PROJECT_NOTES.md:88-89
+     - Conditions: Phase 1 prototype + Phase 2 plan
+     - Assessment: LIMITED / NOT_ASSESSABLE
+     - Gap: Prototype PAGASA rule uses custom 24h/72h cutoffs rather than
+       official 1h/3h HRWS (LR-008); Phase 2 labeling rubric and
+       hindcast-vs-forecast boundaries are not yet specified (LR-009, LR-010).
+
+
+================================================================================
+4. STRUCTURED FINDINGS
+================================================================================
+
+--------------------------------------------------------------------------------
+PART A: TECHNICAL & MATHEMATICAL ACCURACY (BLOCKING ISSUES)
+--------------------------------------------------------------------------------
+
+[LR-001] Severity: critical | Status: confirmed | Blocking: true
+Version/Scope: Phase 1 code + Math Spec
+Title: Scenario Demand Scale Mismatch Re-Introduces the "Dry Upland SJDM Trap"
+       Under normal + yr5 and Flips Maximin
+
+- Locations:
+  * agap-web/src/lib/robustMclp.ts (lines 29-35)
+  * agap-web/src/components/AgapDashboard.tsx (lines 88-90)
+  * docs/guides/agap_math_guide.html (lines 436-455)
+  * PROJECT_NOTES.md (line 44)
+- Observation:
+  In getFloodExposedDemand, scenario === "normal" returns raw total barangay
+  population, whereas flood scenarios multiply by FLOOD_EXPOSURE_FACTOR
+  (0, 0.3, 0.7, 1.0). Audited numerically on bulacan_prototype.json, total
+  scenario demand is:
+    * normal : 3,701,000 (72/72 clusters, including dry upland SJDM)
+    * yr5    :   578,200 (34/72 clusters)
+    * yr25   : 1,395,500 (64/72 clusters)
+    * yr100  : 1,995,300 (70/72 clusters)
+  On borderline rain (e.g., [50, 45, 35, 110] mm), the prototype ML outputs
+  P(normal) = 0.6818 and P(yr5) = 0.2779, putting both normal and yr5 into
+  activeScenarios (>= 0.12).
+- Impact:
+  1. Under absolute Minimax Regret (r >= C_s* - C(x, s)), normal has 6.4x the
+     weight mass of yr5, so absolute regret in normal dominates and pulls
+     flood-rescue trucks back toward raw-population upland areas (violating the
+     core guardrail in AGENTS.md line 27).
+  2. Even among flood scenarios alone (yr5 vs. yr25 vs. yr100), total
+     flood-exposed demand grows 2.4x to 3.45x across scenarios. Absolute regret
+     implicitly overweights yr25/yr100, whereas absolute Maximin (z <= C(x, s))
+     almost always binds on the mildest flood scenario (yr5, because 578k <
+     1,395k), directly contradicting PROJECT_NOTES.md line 44 and
+     agap_plain_english_guide.html line 710 (which claim Maximin collapses to
+     the single worst scenario).
+- Minimal Sufficient Fix:
+  1. Normalize scenario regret and worst-case coverage to relative
+     (fractional/percentage) form:
+       - Relative Minimax Regret: r >= (C_s* - C(x, s)) / C_s*  (for C_s* > 0)
+       - Relative Maximin: z <= C(x, s) / sum_i w_{i,s}
+         (or C(x, s) / C_s*, which makes Maximin mathematically dual to
+         Relative Minimax Regret, so you can state that cleanly).
+  2. Define operational trigger semantics for normal: when flood risk exceeds
+     the mobilization threshold (e.g., pi_yr5 + pi_yr25 >= tau), optimize flood
+     pre-positioning strictly over the flood scenarios S subset of
+     {5yr, 25yr, 100yr}. If only normal is active, recommend "Remain at
+     Normal/HQ Operations" rather than mixing 3.7M dry-day raw population with
+     578k flood-exposed demand.
+- Closure Check:
+  Re-run borderline rainfall [50, 45, 35, 110] and Habagat presets; verify dry
+  upland hubs do not displace lowland flood corridors and that Maximin/Minimax
+  Regret behavior matches the thesis prose.
+
+--------------------------------------------------------------------------------
+
+[LR-002] Severity: major | Status: confirmed | Blocking: true
+Version/Scope: Phase 1 code + Math Guide
+Title: Tie-Breaker Parameter eps = 1e-3 Is Too Large and Violates Lexicographic
+       Optimality
+
+- Locations:
+  * docs/guides/agap_math_guide.html (lines 436-448)
+  * agap-web/src/lib/robustMclp.ts (lines 283-325)
+- Observation:
+  Demand coefficients are scaled in thousands (w_K = w_{i,s} / 1000), so total
+  expected coverage E[C(x)] is on the order of 500 to 3,700 (thousands).
+  Multiplying by tieBreakEps = 0.001 adds a secondary term of magnitude 0.5 to
+  3.7 thousand (= 500 to 3,700 exposed residents) into the primary objective
+  r - eps * E[C].
+- Impact:
+  The solver can legally choose a plan with higher maximum regret (by hundreds
+  or thousands of flood-exposed residents) simply to gain expected coverage.
+  Claiming that eps = 1e-3 "breaks equal-regret ties" (agap_math_guide.html
+  line 443) is mathematically false.
+- Minimal Sufficient Fix:
+  Replace single-pass eps-weighting with an exact two-step lexicographic solve
+  (Step 2a: minimize r to obtain r*; Step 2b: maximize E[C(x)] subject to
+  r <= r* + 1e-6). This eliminates arbitrary scaling bugs and numerical
+  ill-conditioning while staying sub-second in HiGHS. If keeping a scalar eps
+  in equations, prove the exact bound eps < Delta_min / max_x E[C(x)].
+- Closure Check:
+  Verify across parameter sweeps that the returned plan's max regret equals the
+  pure (eps = 0) minimum r* up to solver tolerance.
+
+--------------------------------------------------------------------------------
+
+[LR-003] Severity: major | Status: confirmed | Blocking: true
+Version/Scope: Phase 1 code + Math Guide
+Title: Inconsistent Eligible Hub Sets (J_S vs. J_dry(s)) Leak Foresight to the
+       Deterministic Baseline and Distort C_s*
+
+- Locations:
+  * docs/guides/agap_math_guide.html (line 435 vs. line 474)
+  * agap-web/src/lib/robustMclp.ts (lines 539-572, 643)
+- Observation:
+  1. In agap_math_guide.html line 474, Deterministic MCLP (Model D) optimizes
+     over J_dry(s*) (hubs dry in the modal scenario s*). Yet robustMclp.ts line
+     643 sets deterministicHubIds = singleScenarioHubs[predictedScenario], which
+     was solved over eligibleHubIds (J_S, hubs dry in all active scenarios). In
+     bulacan_prototype.json (lines 28-88), hub_calumpit, hub_paombong, and
+     hub_bulakan are dry in yr5 but flooded in yr25.
+  2. Furthermore, idealByScenario[s] (C_s*) is computed over eligibleHubIds
+     (J_S) for all 4 scenarios. Consequently, toggling 100-yr on or off silently
+     alters the reported ideal optimum C_5yr*.
+- Impact:
+  The Deterministic baseline is unfairly protected from choosing hubs that flood
+  under scenario escalation (understating the real-world value of Robust MCLP),
+  and C_s* is scenario-set dependent rather than an intrinsic single-scenario
+  clairvoyant optimum.
+- Minimal Sufficient Fix:
+  Compute each single-scenario ideal C_s* and the Deterministic baseline over
+  J_dry(s) (so if Deterministic picks a hub that later floods in scenario s',
+  that hub yields zero coverage in s' via routing.ts line 142, realistically
+  capturing hub inundation risk). Keep the robust Stage-2 decision constrained
+  to x_j in J_S (operationally safe across all s in S), and explicitly note in
+  Chapter 3 that regret C_s*(J_dry(s)) - C(x, s) captures both spatial and
+  hub-safety opportunity costs. (If you intentionally want C_s*(J_S) for
+  Stage 2, denote it C_s*(J_S) explicitly and still solve Deterministic Model D
+  over J_dry(s*).)
+- Closure Check:
+  Confirm toggling 100-yr no longer mutates C_5yr*, and verify Deterministic
+  MCLP can select yr5-only dry hubs when s* = yr5.
+
+--------------------------------------------------------------------------------
+
+[LR-004] Severity: major | Status: confirmed | Blocking: true
+Version/Scope: Phase 1 code
+Title: Runtime Benchmark in SOP #3(b) Table Is Apples-to-Oranges and Hardcodes
+       Deterministic Runtime
+
+- Locations:
+  * docs/chapter1_sop.md (line 26)
+  * agap-web/src/lib/robustMclp.ts (lines 519-641, 757)
+- Observation:
+  1. Line 757 sets Deterministic runtime to Math.max(1, Math.round(solveTimeMs /
+     4)) instead of timing the deterministic solve.
+  2. solveTimeMs (lines 519 to 626) bundles 4 full Dijkstra matrix computations,
+     WASM module loading on first call, 4 Stage-1 HiGHS solves, and 1 Stage-2
+     HiGHS solve, whereas greedyTimeMs (lines 629 to 641) times only the greedy
+     loop on already-computed matrices and ideals.
+- Impact:
+  Any Chapter 4 runtime table generated from this instrumentation would report
+  invalid comparisons and a fabricated deterministic solve time.
+- Minimal Sufficient Fix:
+  Separately time (a) travel-time lookup/matrix prep, (b) Stage-1 ideal solves
+  (only for active s in S when mode === "minimax_regret"), (c) Stage-2 MILP
+  solve, (d) single deterministic HiGHS solve, and (e) greedy loop, using
+  warm-started solver measurements (excluding one-time WASM fetch) and reporting
+  median/IQR over repeated runs for Chapter 4.
+- Closure Check:
+  Confirm every method row in benchmarks reflects an independently measured
+  performance.now() timer over equivalent input state.
+
+--------------------------------------------------------------------------------
+
+[LR-005] Severity: major | Status: confirmed | Blocking: false
+Version/Scope: Phase 1 code vs. Math Guide
+Title: Code Contradicts Theorem 2 by Declaring All Coverage Variables y_{i,s}
+       Binary (Plus O(|V|^2) Dijkstra Scaling Risk)
+
+- Locations:
+  * docs/guides/agap_math_guide.html (lines 510-538)
+  * agap-web/src/lib/robustMclp.ts (lines 232, 308)
+  * agap-web/src/lib/routing.ts (lines 102-110)
+- Observation:
+  1. Both buildSingleScenarioLp and buildMultiScenarioLp push every yVar into
+     the Binary section instead of declaring 0 <= yVar <= 1 in Bounds.
+  2. runDijkstra in routing.ts uses an O(|V|^2) linear scan over dist.entries()
+     instead of a binary min-heap.
+- Impact:
+  Benign on the 72-cluster / 96-node prototype, but in Phase 2 (~569 barangays x
+  3 to 4 scenarios = ~2,300 binaries, and ~18,000+ OSM nodes if routed live),
+  both will severely degrade browser latency and contradict the thesis's own
+  computational-efficiency explanation.
+- Minimal Sufficient Fix:
+  Move yVar to Bounds (0 <= yVar <= 1) so code implements Theorem 2 verbatim.
+  For Phase 2 routing, either replace the linear scan in routing.ts with a
+  binary heap O((|V|+|E|) log |V|) or precompute compact hub-to-barangay route
+  polylines offline in Python.
+- Closure Check:
+  Inspect generated LP string (only x0..x{J-1} under Binary) and verify
+  identical optimal objective on prototype and Phase 2 datasets.
+
+
+--------------------------------------------------------------------------------
+PART B: STRUCTURE, FLOW & CROSS-DOCUMENT ALIGNMENT
+--------------------------------------------------------------------------------
+
+[LR-006] Severity: major | Status: confirmed | Blocking: false
+Version/Scope: Thesis Flow (SOP #2, #3a, #3b)
+Title: Logical Seam Between ML Calibration (SOP #3a) and Robust Optimization
+       (SOP #3b) Is Under-Specified
+
+- Locations:
+  * docs/chapter1_sop.md (lines 22-26)
+  * docs/guides/agap_math_guide.html (line 249)
+  * agap-web/src/components/AgapDashboard.tsx (lines 83-91)
+  * docs/guides/agap_plain_english_guide.html (lines 510-512)
+- Observation:
+  SOP #3(a) evaluates probabilistic calibration (Brier Score, Log-Loss), while
+  SOP #3(b) evaluates optimization coverage and regret. However, in Minimax
+  Regret, the ML probabilities only enter via an ad-hoc cutoff tau (0.12 in
+  AgapDashboard.tsx lines 88-90, 0.15 in agap_plain_english_guide.html lines
+  510-512, and unspecified in chapter1_sop.md and agap_math_guide.html line
+  249). Meanwhile, toggling 100-yr injects a hardcoded 0.10 probability mass
+  before renormalization.
+- Impact:
+  A panelist can ask: "If Minimax Regret ignores exact probabilities once a
+  scenario is in S, why do Brier Score and Log-Loss matter? And how did you
+  choose tau = 0.12 vs. 0.15?" Without a formal bridge, SOP #3(a) and #3(b) read
+  like two loosely stitched mini-theses.
+- Minimal Sufficient Fix:
+  Formalize the ML-to-OR bridge in Chapter 3 using the alpha-reliable
+  uncertainty set (Daskin, Hesse, & ReVelle, 1997, already listed in
+  references/anchor_literature.md line 50): include the smallest set of
+  scenarios whose cumulative predicted probability reaches alpha (e.g.,
+  alpha = 0.85 or 0.90, or standardize a single documented tau across all
+  files), AND add one end-to-end decision evaluation in Chapter 4 (feed
+  out-of-sample test-storm predictions from ML vs. PAGASA into Robust MCLP and
+  measure realized coverage/regret under the storm's actual observed tier).
+- Closure Check:
+  Verify one consistent scenario-inclusion rule across SOP/Chapter 3, both HTML
+  guides, and AgapDashboard.tsx.
+
+--------------------------------------------------------------------------------
+
+[LR-007] Severity: major | Status: confirmed | Blocking: false
+Version/Scope: Cross-Document Consistency
+Title: Substantive Drift Across PROJECT_NOTES.md, chapter1_sop.md,
+       pdrrmo-data-request.tex, and Code
+
+- Locations:
+  * PROJECT_NOTES.md (lines 41-44, 113)
+  * docs/chapter1_sop.md (line 28)
+  * letters/pdrrmo-data-request.tex (lines 24-26)
+  * agap-web/src/lib/robustMclp.ts (lines 19-23)
+  * docs/guides/agap_plain_english_guide.html (line 403)
+- Observation:
+  Multiple source-of-truth files disagree on locked design elements:
+  1. PROJECT_NOTES.md Section 2 (lines 41-44) still omits GloFAS river
+     discharge, event-block CV, flood-exposed demand, and Minimax Regret
+     (listing Maximin as the sole robust formulation), contradicting Decision
+     Log line 114 and docs/chapter1_sop.md.
+  2. PROJECT_NOTES.md line 113 and agap_plain_english_guide.html line 403
+     promise usability evaluation with planners, but docs/chapter1_sop.md
+     line 28 (SOP #4) contains no usability or PWA-latency question.
+  3. robustMclp.ts lines 19-23 comment says baseline weight is 0.10, while code
+     sets 0: 0.0.
+  4. letters/pdrrmo-data-request.tex line 24 truncates the official locked title
+     (drops "Using Rainfall-Driven Flood Scenario Prediction and Robust Maximal
+     Covering Location Optimization").
+- Impact:
+  Groupmates drafting Chapters 1 to 3 from PROJECT_NOTES.md Section 2 will
+  re-introduce already-rejected formulations (pure Maximin, rainfall-only ML,
+  unaligned usability scope).
+- Minimal Sufficient Fix:
+  Sync PROJECT_NOTES.md Section 2 with Decision Log line 114; decide explicitly
+  whether usability evaluation is out of scope (recommended to keep Thesis I/II
+  focused and avoid human-subjects survey overhead) or formally added to SOP #4;
+  align the letter title and code comment.
+- Closure Check:
+  Grep all docs for Maximin, usability, GloFAS, and 0.12/0.15 to confirm zero
+  contradictions before drafting Chapter 1.
+
+
+--------------------------------------------------------------------------------
+PART C: EMPIRICAL VALIDITY & PHASE 2 METHODOLOGY RISKS
+--------------------------------------------------------------------------------
+
+[LR-008] Severity: major | Status: confirmed | Blocking: false
+Version/Scope: ML Baseline Validity
+Title: Prototype "PAGASA Rainfall Warning Baseline" Does Not Match Official
+       PAGASA HRWS Thresholds
+
+- Locations:
+  * agap-web/src/lib/mlPredictor.ts (lines 85-99)
+  * docs/guides/agap_plain_english_guide.html (line 513)
+- Observation:
+  Official PAGASA Heavy Rainfall Warning System (HRWS) thresholds are defined by
+  hourly / 3-hour intensity (Yellow: 7.5 to 15 mm/hr; Orange: 15 to 30 mm/hr;
+  Red: >30 mm/hr or >65 mm in 3 hours). In contrast, mlPredictor.ts defines
+  Yellow/Orange/Red on 24h (45 / 110 / 180 mm) and 72h (100 / 210 / 310 mm)
+  accumulations, maps both Yellow and Orange to yr5, and
+  agap_plain_english_guide.html uses a different Orange cutoff (100 mm).
+- Impact:
+  Benchmarking ML against a mislabeled or inconsistent rule invites immediate
+  methodological challenge during proposal/final defense.
+- Minimal Sufficient Fix:
+  In Phase 2, either pull hourly peak rainfall from Open-Meteo/PAGASA to
+  implement the exact official PAGASA HRWS thresholds, OR explicitly name the
+  baseline a "24-hour Cumulative Rainfall Threshold Rule (calibrated to PAGASA
+  heavy-rainfall categories)" and state the exact rule uniformly across code and
+  text.
+- Closure Check:
+  Verify cited PAGASA HRWS source matches the implemented baseline formula in
+  Phase 2 Python scripts and mlPredictor.ts.
+
+--------------------------------------------------------------------------------
+
+[LR-009] Severity: major | Status: reporting_gap | Blocking: false
+Version/Scope: Phase 2 ML Design
+Title: Historical Flood-Tier Ground-Truth Labeling Rubric Is Unspecified
+       (Class-Suspension Construct Risk)
+
+- Locations:
+  * PROJECT_NOTES.md (line 89)
+  * docs/guides/agap_plain_english_guide.html (line 386)
+- Observation:
+  Historical labels for Normal / 5-yr / 25-yr flood tiers are planned to be
+  compiled from "Bulacan PDRRMO bulletins, NDRRMC sitreps, LGU/DepEd/BulSU
+  announcements".
+- Impact:
+  DepEd/LGU/BulSU class suspensions are frequently precautionary (issued for
+  typhoon signals or forecasted heavy rain even when roads remain dry). Mixing
+  precautionary suspensions into physical flood-severity labels creates severe
+  label noise and invalidates the mapping onto physical Project NOAH 5-yr /
+  25-yr inundation maps.
+- Minimal Sufficient Fix:
+  Pre-specify an objective, auditable labeling rubric in Chapter 3 grounded in
+  observed flood reports (e.g., NDRRMC/PDRRMO sitrep count of flooded Bulacan
+  LGUs/barangays and/or reported flood depth > 0.5 m / impassable national
+  roads: Class 0 = 0 flooded LGUs; Class 1 [5-yr proxy] = localized flooding in
+  1 to 5 lowland LGUs; Class 2 [25-yr proxy] = widespread flooding in >= 6 LGUs
+  or major highway impassability), explicitly excluding purely precautionary
+  class suspensions.
+- Closure Check:
+  Document the exact rubric and inter-rater verification rules in Chapter 3
+  before labeling Phase 2 events.
+
+--------------------------------------------------------------------------------
+
+[LR-010] Severity: major | Status: unresolved | Blocking: false
+Version/Scope: Phase 2 Weather Data
+Title: ERA5 Reanalysis vs. True Pre-Storm Forecast Archives (Operational
+       Validity Boundary)
+
+- Locations:
+  * PROJECT_NOTES.md (line 88)
+  * docs/guides/agap_plain_english_guide.html (line 385)
+- Observation:
+  PROJECT_NOTES.md cautions "Use true forecast archives where possible to avoid
+  leakage", whereas agap_plain_english_guide.html lists "Open-Meteo ERA5 +
+  GloFAS". ERA5 is a hindcast reanalysis of observed weather, not an archived
+  pre-storm forecast (Open-Meteo's Historical Forecast API only covers recent
+  years, ~2021 onward).
+- Impact:
+  Training and testing on ERA5 observed rainfall measures perfect-prognosis
+  skill (assuming exact rainfall forecasts), not true pre-storm operational
+  forecast accuracy.
+- Minimal Sufficient Fix:
+  Use Open-Meteo Historical Forecast archives for recent storms (e.g., 2022 to
+  2026) as an out-of-time operational test set if coverage suffices; otherwise,
+  explicitly frame the ERA5/GloFAS evaluation in Chapter 3 as a hindcast /
+  perfect-prognosis evaluation and report forecast-error sensitivity (e.g.,
+  perturbing test rainfall by +/-20%).
+- Closure Check:
+  Confirm Chapter 3 clearly distinguishes hindcast reanalysis from operational
+  forecast inputs without overclaiming real-time forecast accuracy.
+
+
+--------------------------------------------------------------------------------
+PART D: MINOR TECHNICAL ACCURACY, PROOF POLISH & TOY-DEMO FIXES
+--------------------------------------------------------------------------------
+
+[LR-011] Severity: minor | Status: confirmed | Blocking: false
+Version/Scope: Math Guide & Literature
+Title: Mathematical Precision, Citation Verification, and Notation Polish in
+       agap_math_guide.html and anchor_literature.md
+
+- Locations & Observations:
+  1. Eq. (5) Hessian claim (agap_math_guide.html lines 186-188): Claims the
+     Hessian is strictly positive definite for lambda > 0. In scikit-learn's
+     LogisticRegression, intercepts beta_{c,0} are not L2-penalized, so
+     shifting all intercepts by a constant leaves probabilities unchanged (the
+     Hessian is positive semidefinite unless intercepts are penalized or
+     constrained via sum_c beta_{c,0} = 0 or a reference class). Clarify that
+     strict convexity applies to the slope matrix B (and to the full parameter
+     vector under a sum-to-zero or reference-class identifiability constraint).
+  2. Definitions 1 to 3 polish (agap_math_guide.html lines 99-125):
+     (a) Specify directed arcs A_s(v) for real OSM one-way roads / NLEX ramps
+         (note prototype routing.ts is undirected).
+     (b) Define J_S before using it in Definition 3 (line 124).
+     (c) Soften the 0.55 speed multiplier attribution on lines 108/112 until
+         Green et al. (2017) PDF is downloaded and checked (Green et al. 2017
+         uses depth cutoffs ~0.25 to 0.30 m / 0.50 m and depth-velocity curves;
+         0.55 on NOAH Low < 0.5 m is a local discretization, not a direct
+         constant from Green et al.).
+  3. Theorem 3 precision (agap_math_guide.html lines 542-547): Clarify that
+     Minimax Regret is a minimization objective (equivalently maximizing
+     -R_max(A) = min_s (C(A, s) - C_s*), which is neither non-negative nor
+     submodular), and cite Krause et al. (2008, JMLR) on robust submodular
+     maximization failure.
+  4. Unverified references (references/anchor_literature.md lines 45-62): Four
+     entries still have placeholder "verify exact author list upon PDF
+     download", and Nemhauser, Wolsey, & Fisher (1978) (used in the math guide)
+     is not yet listed in anchor_literature.md.
+- Minimal Sufficient Fix:
+  Tighten those four mathematical notes when migrating equations into Chapter 3,
+  download the Open Access PDFs of Yang et al. (2020) and Green et al. (2017),
+  and complete all author metadata before citing.
+
+--------------------------------------------------------------------------------
+
+[LR-012] Severity: minor | Status: confirmed | Blocking: false
+Version/Scope: Plain-English Interactive Guide
+Title: Bug in "Best for 25-Yr Only" Preset and Misleading exp25: 0 Label in Toy
+       Pre-Positioning Game
+
+- Locations:
+  * docs/guides/agap_plain_english_guide.html (lines 537-551, 635)
+- Observation:
+  Clicking the "Best for 25-Yr Only" button selects ["baliwag", "bocaue"],
+  which covers only 200k out of 310k in 25-Yr (110k regret) instead of 310k.
+  Also, {malolos, guiguinto} achieves 0 regret in both 5-Yr and 25-Yr (a
+  dominant solution rather than a true trade-off), and west (Hagonoy / Calumpit)
+  is coded exp25: 0, implying zero flood exposure in a 25-year flood rather than
+  road isolation.
+- Minimal Sufficient Fix:
+  Adjust TOY_HUBS coverage sets so the 5-Yr optimum, 25-Yr optimum, and Minimax
+  Regret hedge are three distinct plans with non-zero regret trade-offs
+  (mirroring the verified Part B table in agap_math_guide.html lines 566-570),
+  and mark west as road-isolated in 25-Yr rather than exp25: 0.
+
+
+================================================================================
+5. PRIORITIZED REPAIR PLAN
+================================================================================
+
+1. Before Proposal Defense / Chapter 3 Lock (Must-Fix):
+   - Resolve LR-001 (relative regret/maximin normalization + normal scenario
+     trigger rule), LR-002 (exact 2-step lexicographic solve instead of
+     eps = 1e-3), and LR-003 (J_dry(s) for single-scenario C_s* and
+     Deterministic baseline vs. J_S for Robust Stage 2).
+   - Sync LR-006 (alpha-reliable or single consistent tau coupling ML to Robust
+     MCLP) and LR-007 (update PROJECT_NOTES.md Section 2, decide usability scope
+     vs. SOP #4, align letter title).
+
+2. Before Phase 2 Real-Data Experiments & Chapter 4 Benchmarks (Must-Fix):
+   - Fix LR-004 (independent, fair runtime timers; remove solveTimeMs / 4) and
+     LR-005 (relax y_{i,s} to continuous [0,1] per Theorem 2; upgrade Dijkstra to
+     binary min-heap if live routing on full OSM).
+   - Pre-specify LR-008 (exact PAGASA HRWS vs. 24h proxy), LR-009 (objective
+     physical flood-tier labeling rubric excluding precautionary suspensions),
+     and LR-010 (hindcast vs. operational forecast framing).
+
+3. Polish & Defense Prep (Recommended):
+   - Tighten proof/notation details and finish author metadata (LR-011); fix the
+     Plain-English toy game preset (LR-012).

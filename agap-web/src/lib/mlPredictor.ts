@@ -1,4 +1,29 @@
-import type { MlModelWeights, MlPredictionResult, RainfallInput } from "@/types/agap";
+import type {
+  AlphaReliableSelection,
+  MlModelWeights,
+  MlPredictionResult,
+  RainfallInput,
+  ScenarioId,
+} from "@/types/agap";
+
+/**
+ * Default reliability target alpha for constructing the alpha-reliable
+ * scenario uncertainty set (adapted from Daskin, Hesse, & ReVelle, 1997).
+ * Mobilization triggers whenever P(normal) < alpha (i.e., P(yr5) + P(yr25) > 1 - alpha = 0.15).
+ */
+export const ALPHA_RELIABLE_TARGET = 0.85;
+
+/**
+ * 24-hour cumulative rainfall thresholds calibrated to official PAGASA
+ * 24-Hour Weather Advisory categories (Yellow: 50-100 mm, Orange: 100-200 mm,
+ * Red: >200 mm). Distinct from real-time 1h/3h PAGASA HRWS intensity alerts
+ * (7.5-15 / 15-30 / >30 mm/hr).
+ */
+export const PAGASA_24H_ADVISORY_THRESHOLDS = {
+  yellowMinMm: 50,
+  orangeMinMm: 100,
+  redMinMm: 200,
+} as const;
 
 export interface StormPreset {
   id: string;
@@ -82,18 +107,20 @@ export function predictFloodScenario(
     predictedScenario = "yr5";
   }
 
-  // PAGASA Rainfall Advisory baseline rule (for honest ML vs. threshold comparison)
+  // 24-Hour Cumulative Rainfall Threshold Baseline calibrated to PAGASA
+  // 24-Hour Weather Advisory categories (Yellow 50-100 mm, Orange 100-200 mm, Red >200 mm).
+  // Note: Real-time PAGASA HRWS uses 1h/3h intensity (7.5-15 / 15-30 / >30 mm/hr).
   const peak24hMm = Math.max(rainfall.west24h, rainfall.south24h, rainfall.north24h);
   let warning: "None" | "Yellow" | "Orange" | "Red" = "None";
   let mappedScenario: "normal" | "yr5" | "yr25" = "normal";
 
-  if (peak24hMm >= 180 || rainfall.province72h >= 310) {
+  if (peak24hMm >= PAGASA_24H_ADVISORY_THRESHOLDS.redMinMm) {
     warning = "Red";
     mappedScenario = "yr25";
-  } else if (peak24hMm >= 110 || rainfall.province72h >= 210) {
+  } else if (peak24hMm >= PAGASA_24H_ADVISORY_THRESHOLDS.orangeMinMm) {
     warning = "Orange";
     mappedScenario = "yr5";
-  } else if (peak24hMm >= 45 || rainfall.province72h >= 100) {
+  } else if (peak24hMm >= PAGASA_24H_ADVISORY_THRESHOLDS.yellowMinMm) {
     warning = "Yellow";
     mappedScenario = "yr5";
   }
@@ -105,6 +132,96 @@ export function predictFloodScenario(
       warning,
       mappedScenario,
       peak24hMm,
+      ruleLabel: "24h Cumulative Rainfall Baseline (PAGASA Weather Advisory: 50/100/200 mm)",
     },
+  };
+}
+
+/**
+ * Constructs the alpha-reliable uncertainty set (Daskin, Hesse, & ReVelle, 1997)
+ * and enforces flood-only operational mobilization semantics:
+ *  - Sort the 3 ML classes by descending probability (ties favor higher severity).
+ *  - Take the smallest prefix whose cumulative probability >= alpha (default 0.85).
+ *  - If normal alone reaches >= alpha AND 100-yr stress test is OFF:
+ *      operationalMode = "normal_hq" (remain at Malolos HQ; do not mix 3.7M dry-day
+ *      population with flood-exposed demand).
+ *  - Otherwise (combined flood risk > 1 - alpha = 0.15, or 100-yr stress toggle ON):
+ *      operationalMode = "pre_position" and optimization runs strictly over active
+ *      flood scenarios S subset of {yr5, yr25, yr100}.
+ *  - Toggling 100-yr adds yr100 as an explicit worst-case stress constraint with
+ *    ML probability 0 (avoiding arbitrary distortion of trained ML probabilities).
+ */
+export function buildAlphaReliableUncertaintySet(
+  mlPrediction: MlPredictionResult,
+  include100yrStress: boolean,
+  alpha: number = ALPHA_RELIABLE_TARGET
+): AlphaReliableSelection {
+  const severityRank: Record<"normal" | "yr5" | "yr25", number> = {
+    yr25: 3,
+    yr5: 2,
+    normal: 1,
+  };
+
+  const ordered = (["normal", "yr5", "yr25"] as const)
+    .map((sc) => ({ sc, prob: mlPrediction.probabilities[sc] }))
+    .sort((a, b) => {
+      if (Math.abs(b.prob - a.prob) > 1e-12) return b.prob - a.prob;
+      return severityRank[b.sc] - severityRank[a.sc];
+    });
+
+  const rawAlphaSet: ("normal" | "yr5" | "yr25")[] = [];
+  let cumProb = 0;
+  for (const item of ordered) {
+    rawAlphaSet.push(item.sc);
+    cumProb += item.prob;
+    if (cumProb >= alpha - 1e-12) break;
+  }
+
+  const combinedFloodProb = mlPrediction.probabilities.yr5 + mlPrediction.probabilities.yr25;
+
+  const activeFloodSet = new Set<ScenarioId>();
+  for (const sc of rawAlphaSet) {
+    if (sc === "yr5" || sc === "yr25") {
+      activeFloodSet.add(sc);
+    }
+  }
+  if (include100yrStress) {
+    activeFloodSet.add("yr100");
+  }
+
+  const activeFloodScenarios = Array.from(activeFloodSet);
+  const operationalMode = activeFloodScenarios.length === 0 ? "normal_hq" : "pre_position";
+
+  // Most likely active flood scenario (used by Deterministic MCLP baseline Model D)
+  let modalFloodScenario: ScenarioId = "normal";
+  if (activeFloodScenarios.length > 0) {
+    if (activeFloodScenarios.includes("yr25") && activeFloodScenarios.includes("yr5")) {
+      modalFloodScenario =
+        mlPrediction.probabilities.yr25 >= mlPrediction.probabilities.yr5 ? "yr25" : "yr5";
+    } else if (activeFloodScenarios.includes("yr25")) {
+      modalFloodScenario = "yr25";
+    } else if (activeFloodScenarios.includes("yr5")) {
+      modalFloodScenario = "yr5";
+    } else {
+      modalFloodScenario = "yr100";
+    }
+  }
+
+  // Keep yr100 ML probability strictly 0 (explicit stress constraint, no probability distortion)
+  const scenarioProbabilities: Record<ScenarioId, number> = {
+    normal: mlPrediction.probabilities.normal,
+    yr5: mlPrediction.probabilities.yr5,
+    yr25: mlPrediction.probabilities.yr25,
+    yr100: 0,
+  };
+
+  return {
+    alpha,
+    rawAlphaSet,
+    activeFloodScenarios,
+    operationalMode,
+    combinedFloodProb,
+    modalFloodScenario,
+    scenarioProbabilities,
   };
 }

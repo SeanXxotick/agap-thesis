@@ -10,7 +10,12 @@ import type {
   ScenarioId,
   VehicleType,
 } from "@/types/agap";
-import { predictFloodScenario, STORM_PRESETS } from "@/lib/mlPredictor";
+import {
+  ALPHA_RELIABLE_TARGET,
+  buildAlphaReliableUncertaintySet,
+  predictFloodScenario,
+  STORM_PRESETS,
+} from "@/lib/mlPredictor";
 import { getFloodExposedDemand, solveRobustMclp } from "@/lib/robustMclp";
 import { findShortestRoute } from "@/lib/routing";
 
@@ -75,26 +80,22 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
     [rainfall, dataset.mlModel]
   );
 
-  const { activeScenarios, scenarioProbabilities } = useMemo(() => {
-    const probs: Record<ScenarioId, number> = {
-      normal: mlPrediction.probabilities.normal,
-      yr5: mlPrediction.probabilities.yr5,
-      yr25: mlPrediction.probabilities.yr25,
-      yr100: include100yrStress ? 0.1 : 0,
-    };
+  const alphaSelection = useMemo(
+    () =>
+      buildAlphaReliableUncertaintySet(
+        mlPrediction,
+        include100yrStress,
+        ALPHA_RELIABLE_TARGET
+      ),
+    [mlPrediction, include100yrStress]
+  );
 
-    const set = new Set<ScenarioId>();
-    set.add(mlPrediction.predictedScenario);
-    if (probs.normal >= 0.12) set.add("normal");
-    if (probs.yr5 >= 0.12) set.add("yr5");
-    if (probs.yr25 >= 0.12) set.add("yr25");
-    if (include100yrStress) set.add("yr100");
-
-    return {
-      activeScenarios: Array.from(set),
-      scenarioProbabilities: probs,
-    };
-  }, [mlPrediction, include100yrStress]);
+  const {
+    activeFloodScenarios: activeScenarios,
+    scenarioProbabilities,
+    operationalMode,
+    modalFloodScenario,
+  } = alphaSelection;
 
   useEffect(() => {
     let cancelled = false;
@@ -108,7 +109,8 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
       mode: optMode,
       activeScenarios,
       scenarioProbabilities,
-      predictedScenario: mlPrediction.predictedScenario,
+      predictedScenario: modalFloodScenario,
+      operationalMode,
     }).then((res) => {
       if (!cancelled) {
         setOptResult(res);
@@ -127,7 +129,8 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
     optMode,
     activeScenarios,
     scenarioProbabilities,
-    mlPrediction.predictedScenario,
+    modalFloodScenario,
+    operationalMode,
   ]);
 
   const selectedBarangay = useMemo(
@@ -300,7 +303,7 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
               >
                 {STORM_PRESETS.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.label} — {p.subtitle}
+                    {p.label} - {p.subtitle}
                   </option>
                 ))}
                 {activePresetId === "custom" && (
@@ -360,7 +363,7 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                     P(s | x)
                   </th>
                   <th className="border-b border-slate-200 px-2 py-1 text-center font-semibold">
-                    In MILP
+                    In MILP (&alpha;={ALPHA_RELIABLE_TARGET})
                   </th>
                 </tr>
               </thead>
@@ -368,6 +371,14 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                 {(["normal", "yr5", "yr25"] as const).map((sc) => {
                   const pct = (mlPrediction.probabilities[sc] * 100).toFixed(1);
                   const isPred = mlPrediction.predictedScenario === sc;
+                  const inMilp =
+                    sc === "normal"
+                      ? operationalMode === "normal_hq"
+                        ? "HQ Only"
+                        : "Excluded"
+                      : activeScenarios.includes(sc)
+                      ? "Yes"
+                      : "No";
                   return (
                     <tr key={sc} className={isPred ? "bg-slate-50 font-semibold" : ""}>
                       <td className="px-2 py-1 text-slate-800">
@@ -375,19 +386,35 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                         {isPred ? " (Modal)" : ""}
                       </td>
                       <td className="px-2 py-1 text-right font-mono text-slate-800">{pct}%</td>
-                      <td className="px-2 py-1 text-center font-mono text-slate-700">
-                        {activeScenarios.includes(sc) ? "Yes" : "No"}
-                      </td>
+                      <td className="px-2 py-1 text-center font-mono text-slate-700">{inMilp}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
             <div className="mt-1.5 flex justify-between text-[11px] text-slate-500">
-              <span>PAGASA Warning Rule Baseline:</span>
+              <span>24h PAGASA Advisory Baseline:</span>
               <span className="font-semibold text-slate-800">
                 {mlPrediction.pagasaBaseline.warning} ({SCENARIO_LABELS[mlPrediction.pagasaBaseline.mappedScenario].short})
               </span>
+            </div>
+            <div
+              className={`mt-2 rounded-sm border px-2 py-1.5 text-[11px] ${
+                operationalMode === "normal_hq"
+                  ? "border-teal-300 bg-teal-50 text-teal-900"
+                  : "border-slate-300 bg-slate-50 text-slate-800"
+              }`}
+            >
+              <strong>
+                {operationalMode === "normal_hq"
+                  ? "Standby Trigger: Remain at Normal / HQ Operations"
+                  : "Mobilization Triggered: Pre-Positioning Active"}
+              </strong>
+              <div className="mt-0.5 text-[10.5px] text-slate-600">
+                {operationalMode === "normal_hq"
+                  ? `Combined flood risk ${(alphaSelection.combinedFloodProb * 100).toFixed(1)}% <= 15% (1 - alpha). Dry-day demand is not mixed into flood MILP.`
+                  : `Flood risk ${(alphaSelection.combinedFloodProb * 100).toFixed(1)}% (> 15%). Optimizing strictly over flood scenarios S = {${activeScenarios.map((s) => SCENARIO_LABELS[s].short).join(", ")}}.`}
+              </div>
             </div>
           </div>
 
@@ -406,10 +433,10 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                   className="w-full rounded-sm border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-900 focus:border-slate-600 focus:outline-none"
                 >
                   <option value="minimax_regret">
-                    Robust Minimax Regret (Default — Non-Degenerate)
+                    Relative Minimax Regret (Default, 2-Step Lexicographic)
                   </option>
                   <option value="robust_maximin">
-                    Robust Maximin (Worst-Case Exposed Coverage)
+                    Relative Maximin (Worst-Case Exposed Coverage %)
                   </option>
                   <option value="expected_coverage">
                     Stochastic Expected Coverage (ML Prob-Weighted)
@@ -497,22 +524,42 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                 </dd>
               </div>
               <div className="flex justify-between px-2.5 py-1.5">
-                <dt className="text-slate-600">Solve Time</dt>
+                <dt className="text-slate-600">MILP Solve Time</dt>
                 <dd className="font-mono text-slate-900">
-                  {optResult ? `${optResult.solveTimeMs} ms` : "--"}
+                  {optResult
+                    ? `${optResult.solveTimeMs} ms (P1: ${optResult.timingBreakdown.stage2Pass1Ms}, P2: ${optResult.timingBreakdown.stage2Pass2Ms})`
+                    : "--"}
                 </dd>
               </div>
               <div className="flex justify-between px-2.5 py-1.5">
-                <dt className="text-slate-600">Active Scenarios (S)</dt>
+                <dt className="text-slate-600">Matrix / Stage-1 Ideals</dt>
                 <dd className="font-mono text-slate-900">
-                  {activeScenarios.map((s) => SCENARIO_LABELS[s].short).join(", ")}
+                  {optResult
+                    ? `${optResult.timingBreakdown.matrixPrepMs} ms / ${optResult.timingBreakdown.stage1IdealMs} ms`
+                    : "--"}
                 </dd>
               </div>
               <div className="flex justify-between px-2.5 py-1.5">
-                <dt className="text-slate-600">Max Scenario Regret</dt>
+                <dt className="text-slate-600">Vars (Thm 2: Bin x / Cont y)</dt>
+                <dd className="font-mono text-slate-900">
+                  {optResult
+                    ? `${optResult.lpDiagnostics.binaryHubVarCount} bin / ${optResult.lpDiagnostics.continuousCoverageVarCount} cont`
+                    : "--"}
+                </dd>
+              </div>
+              <div className="flex justify-between px-2.5 py-1.5">
+                <dt className="text-slate-600">Active Flood Set (S)</dt>
+                <dd className="font-mono text-slate-900">
+                  {operationalMode === "normal_hq"
+                    ? "Normal (HQ Standby)"
+                    : activeScenarios.map((s) => SCENARIO_LABELS[s].short).join(", ")}
+                </dd>
+              </div>
+              <div className="flex justify-between px-2.5 py-1.5">
+                <dt className="text-slate-600">Max Relative Regret</dt>
                 <dd className="font-mono font-semibold text-slate-900">
                   {optResult
-                    ? `${optResult.maxRegretExposed.toLocaleString()} (${optResult.maxRegretPct}%)`
+                    ? `${optResult.maxRegretPct}% (${optResult.maxRegretExposed.toLocaleString()} exp)`
                     : "--"}
                 </dd>
               </div>
@@ -521,7 +568,9 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                 <dd className="font-mono text-slate-900">
                   {optResult
                     ? optResult.greedyGapExposed > 0
-                      ? `+${optResult.greedyGapExposed.toLocaleString()} exposed`
+                      ? optMode === "expected_coverage"
+                        ? `+${optResult.greedyGapExposed.toLocaleString()} exposed`
+                        : `+${optResult.greedyGapExposed} pp`
                       : "0 (Greedy tied optimal)"
                     : "--"}
                 </dd>
@@ -667,7 +716,7 @@ export default function AgapDashboard({ dataset }: AgapDashboardProps) {
                 </div>
                 {viewStats.isolatedBarangayIds.includes(selectedBarangay.id) ? (
                   <div className="mt-1 font-medium text-rose-800">
-                    Road-isolated in {SCENARIO_LABELS[viewScenario].short} — requires water /
+                    Road-isolated in {SCENARIO_LABELS[viewScenario].short} - requires water /
                     amphibious rescue unit.
                   </div>
                 ) : activeRoute && activeRoute.reachable ? (

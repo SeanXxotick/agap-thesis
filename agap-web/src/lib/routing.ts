@@ -78,8 +78,73 @@ function buildAdjacency(
   return adj;
 }
 
+interface HeapItem {
+  nodeId: string;
+  dist: number;
+}
+
 /**
- * Single-source Dijkstra shortest path from startNodeId to all nodes in the graph.
+ * Binary min-heap priority queue supporting O(log |V|) push and pop
+ * for scalable Dijkstra shortest-path computation on large OSM graphs.
+ */
+class MinHeap {
+  private heap: HeapItem[] = [];
+
+  get size(): number {
+    return this.heap.length;
+  }
+
+  push(item: HeapItem): void {
+    this.heap.push(item);
+    this.bubbleUp(this.heap.length - 1);
+  }
+
+  pop(): HeapItem | undefined {
+    if (this.heap.length === 0) return undefined;
+    const top = this.heap[0];
+    const last = this.heap.pop()!;
+    if (this.heap.length > 0) {
+      this.heap[0] = last;
+      this.sinkDown(0);
+    }
+    return top;
+  }
+
+  private bubbleUp(idx: number): void {
+    while (idx > 0) {
+      const parent = (idx - 1) >> 1;
+      if (this.heap[parent].dist <= this.heap[idx].dist) break;
+      const tmp = this.heap[parent];
+      this.heap[parent] = this.heap[idx];
+      this.heap[idx] = tmp;
+      idx = parent;
+    }
+  }
+
+  private sinkDown(idx: number): void {
+    const n = this.heap.length;
+    while (true) {
+      const left = (idx << 1) + 1;
+      const right = left + 1;
+      let smallest = idx;
+      if (left < n && this.heap[left].dist < this.heap[smallest].dist) {
+        smallest = left;
+      }
+      if (right < n && this.heap[right].dist < this.heap[smallest].dist) {
+        smallest = right;
+      }
+      if (smallest === idx) break;
+      const tmp = this.heap[smallest];
+      this.heap[smallest] = this.heap[idx];
+      this.heap[idx] = tmp;
+      idx = smallest;
+    }
+  }
+}
+
+/**
+ * Single-source Dijkstra shortest path from startNodeId to all nodes in the graph
+ * using a binary min-heap in O((|V| + |E|) log |V|) time.
  */
 function runDijkstra(
   startNodeId: string,
@@ -97,20 +162,21 @@ function runDijkstra(
   for (const nodeId of adj.keys()) {
     dist.set(nodeId, Infinity);
   }
+  if (!adj.has(startNodeId)) {
+    return { dist, prevNode, prevEdge };
+  }
   dist.set(startNodeId, 0);
 
-  while (true) {
-    let u: string | null = null;
-    let best = Infinity;
-    for (const [nodeId, d] of dist.entries()) {
-      if (!visited.has(nodeId) && d < best) {
-        best = d;
-        u = nodeId;
-      }
-    }
-    if (u === null || !isFinite(best)) break;
+  const pq = new MinHeap();
+  pq.push({ nodeId: startNodeId, dist: 0 });
+
+  while (pq.size > 0) {
+    const current = pq.pop()!;
+    const u = current.nodeId;
+    if (visited.has(u)) continue;
     visited.add(u);
 
+    const best = current.dist;
     const neighbors = adj.get(u) ?? [];
     for (const entry of neighbors) {
       if (visited.has(entry.to)) continue;
@@ -119,6 +185,7 @@ function runDijkstra(
         dist.set(entry.to, alt);
         prevNode.set(entry.to, u);
         prevEdge.set(entry.to, entry);
+        pq.push({ nodeId: entry.to, dist: alt });
       }
     }
   }

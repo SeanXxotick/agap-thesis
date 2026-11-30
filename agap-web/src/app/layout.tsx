@@ -3,7 +3,7 @@ import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Agap — Bulacan Pre-Storm Rescue Staging & Routing DSS",
+  title: "Agap - Bulacan Pre-Storm Rescue Staging & Routing DSS",
   description:
     "Decision support system for flood-scenario pre-positioning and routing of rescue vehicles in Bulacan Province.",
   manifest: "/manifest.json",

@@ -37,19 +37,25 @@ In applied math / OR / CS theses, adapting a peer-reviewed methodology to a new 
 
 ---
 
-## 3. Optimization Foundations (MCLP & Robust / Minimax Regret)
+## 3. Optimization Foundations (MCLP, Submodularity & Robust / Minimax Regret)
 
 - **Church, R., & ReVelle, C. (1974).** *The Maximal Covering Location Problem.* **Papers of the Regional Science Association**, 32, 101-118.
   - **DOI:** `10.1007/BF01942293`
   - **Role:** Foundational MCLP formulation; required citation in Chapter 2 and Chapter 3.
+- **Nemhauser, G. L., Wolsey, L. A., & Fisher, M. L. (1978).** *An analysis of approximations for maximizing submodular set functions - I.* **Mathematical Programming**, 14, 265-294.
+  - **DOI:** `10.1007/BF01588971`
+  - **Role:** Proves the classic $(1 - 1/e) \approx 63.2\%$ greedy approximation lower bound for monotone submodular maximization under cardinality constraints (anchors Theorem 3 and Expected-Coverage MCLP vs. Greedy comparison in SOP #3b).
+- **Krause, A., McMahan, H. B., Guestrin, C., & Gupta, A. (2008).** *Robust submodular observation selection.* **Journal of Machine Learning Research (JMLR)**, 9, 2761-2801.
+  - **URL:** `https://jmlr.org/papers/v9/krause08a.html`
+  - **Role:** Proves that the pointwise minimum of monotone submodular functions (Maximin / robust covering) is not submodular and myopic greedy can be arbitrarily bad (anchors Theorem 3's justification for exact HiGHS MILP under Relative Maximin and Relative Minimax Regret).
+- **Daskin, M. S., Hesse, S. M., & ReVelle, C. S. (1997).** *Alpha-reliable p-minimax regret: A new model for strategic facility location modeling.* **Location Science**, 5(4), 227-246.
+  - **DOI:** `10.1016/S0966-8349(97)00008-9` *(pending PDF download to confirm page numbers/notation)*
+  - **Role:** Formal bridge between scenario probabilities (from ML) and minimax regret robustness via the alpha-reliable uncertainty set ($\alpha = 0.85$ in Agap).
 - **Robust Min-Max Regret Covering Problems (2022).** *Computational Optimization and Applications.*
-  - **DOI:** `10.1007/s10589-022-00391-x` *(verify exact author list upon PDF download)*
+  - **DOI:** `10.1007/s10589-022-00391-x` *(pending PDF download: verify exact author list before citing)*
   - **Role:** Formalizes robust min-max regret counterparts for covering problems under uncertainty.
 - **Minmax Regret Maximal Covering Location Problems with Edge Demands (2021).** *Computers & Operations Research.*
-  - **DOI:** `10.1016/j.cor.2020.105181` *(verify exact author list upon PDF download)*
-- **Alpha-reliable p-minimax regret: A new model for strategic facility location modeling (1997).** *Location Science.*
-  - **DOI:** `10.1016/S0966-8349(97)00008-9` *(verify exact author list upon PDF download)*
-  - **Role:** Classic bridge between scenario probabilities (from ML!) and minimax regret robustness (focuses robustness on the high-probability scenario set).
+  - **DOI:** `10.1016/j.cor.2020.105181` *(pending PDF download: verify exact author list before citing)*
 
 ---
 
@@ -65,6 +71,7 @@ In applied math / OR / CS theses, adapting a peer-reviewed methodology to a new 
 ---
 
 ## 5. Next Reading Tasks
-- [ ] Download open-access PDFs of **Yang et al. (2020)** (`10.5194/nhess-20-181-2020`) and **Green et al. (2017)** (`10.5194/nhess-17-1-2017`) first.
-- [ ] Extract Yang et al.'s exact MILP notation and adapt it to our Bulacan robust MCLP formulation in Chapter 3.
-- [ ] Find 2-3 Philippine rainfall-to-flood / ML flood severity classification papers (e.g., PAGASA rainfall thresholds / Random Forest / Logistic Regression flood level prediction) to anchor the upstream ML stage.
+- [ ] Download open-access PDFs of **Yang et al. (2020)** (`10.5194/nhess-20-181-2020`), **Green et al. (2017)** (`10.5194/nhess-17-1-2017`), and **Krause et al. (2008)** (`jmlr.org/papers/v9/krause08a.html`) first.
+- [ ] Verify Green et al. (2017) depth-velocity curves against our local NOAH Low (`< 0.5 m`, 55% speed proxy) discretization.
+- [ ] Complete pending PDF author-list verification for the 2018 UP NOAH, 2021 COR, 2022 COAP, and 2026 ISPRS entries before citing in Chapters 1-3.
+- [ ] Document official PAGASA 24-Hour Weather Advisory (50/100/200 mm) vs. real-time 1h/3h HRWS (7.5-15 / 15-30 / >30 mm/hr) source bulletins alongside 2-3 Philippine ML flood-severity papers.

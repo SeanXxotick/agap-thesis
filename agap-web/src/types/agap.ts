@@ -87,6 +87,18 @@ export interface RainfallInput {
   province72h: number;
 }
 
+export type OperationalMode = "normal_hq" | "pre_position";
+
+export interface AlphaReliableSelection {
+  alpha: number;
+  rawAlphaSet: ("normal" | "yr5" | "yr25")[];
+  activeFloodScenarios: ScenarioId[];
+  operationalMode: OperationalMode;
+  combinedFloodProb: number;
+  modalFloodScenario: ScenarioId;
+  scenarioProbabilities: Record<ScenarioId, number>;
+}
+
 export interface MlPredictionResult {
   predictedScenario: "normal" | "yr5" | "yr25";
   probabilities: Record<"normal" | "yr5" | "yr25", number>;
@@ -94,6 +106,7 @@ export interface MlPredictionResult {
     warning: "None" | "Yellow" | "Orange" | "Red";
     mappedScenario: "normal" | "yr5" | "yr25";
     peak24hMm: number;
+    ruleLabel: string;
   };
 }
 
@@ -145,14 +158,36 @@ export interface MethodBenchmarkRow {
   runtimeMs: number;
 }
 
+export interface TimingBreakdownMs {
+  matrixPrepMs: number;
+  stage1IdealMs: number;
+  stage2Pass1Ms: number;
+  stage2Pass2Ms: number;
+  stage2TotalMs: number;
+  deterministicMs: number;
+  greedyMs: number;
+}
+
+export interface LpDiagnostics {
+  binaryHubVarCount: number;
+  continuousCoverageVarCount: number;
+  constraintCount: number;
+  lexicographicPass1Optimum: number | null;
+}
+
 export interface OptimizationResult {
   mode: OptimizationMode;
+  operationalMode: OperationalMode;
+  operationalAdvisory: string;
   solverEngine: "HiGHS-WASM" | "Greedy-Fallback";
   solverStatus: string;
   solveTimeMs: number;
+  timingBreakdown: TimingBreakdownMs;
+  lpDiagnostics: LpDiagnostics;
   selectedHubIds: string[];
   greedyHubIds: string[];
   deterministicHubIds: string[];
+  deterministicScenario: ScenarioId;
   activeScenarios: ScenarioId[];
   // Primary flood-exposed metrics across active scenarios
   worstExposedCovered: number;
@@ -163,7 +198,7 @@ export interface OptimizationResult {
   maxRegretPct: number;
   baselineWorstExposedPct: number;
   gainExposedPctPoints: number;
-  greedyGapExposed: number; // Exact improvement over Greedy in objective units
+  greedyGapExposed: number; // Exact improvement over Greedy in primary objective units (pct points for relative modes, exposed pop for expected mode)
   // Per-scenario detailed breakdown
   byScenario: Record<ScenarioId, ScenarioCoverageStats>;
   baselineByScenario: Record<ScenarioId, ScenarioCoverageStats>;
